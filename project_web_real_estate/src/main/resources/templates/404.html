@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Not found</title>
+</head>
+<body>
+<h1>404 - Not found</h1>
+<h3>Không tìm thấy trang này!</h3>
+<a th:href="@{/}">Quay về trang chủ</a>
+<br><br>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Đăng xuất</button>
+</form>
+</body>
+</html>

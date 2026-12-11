@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sửa thông tin cá nhân</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+</head>
+<body>
+<main>
+    <h1>Sửa thông tin cá nhân</h1>
+
+    <!-- novalidate: tắt kiểm tra của trình duyệt để thấy thông báo từ server -->
+    <form class="panel" th:action="@{/profile/edit}" th:object="${profile}" method="post" novalidate>
+        <p class="readonly">
+            Mã nhân viên: <strong th:text="*{employeeCode}"></strong><br>
+            Chức vụ: <strong th:text="*{positionName}"></strong><br>
+            Trạng thái: <strong th:text="*{employeeStatusName}"></strong>
+        </p>
+
+        <div class="field">
+            <label for="fullName">Họ và tên</label>
+            <input type="text" id="fullName" th:field="*{fullName}"
+                   th:classappend="${#fields.hasErrors('fullName')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+        </div>
+
+        <div class="field">
+            <label for="birthday">Ngày sinh</label>
+            <input type="date" id="birthday" th:field="*{birthday}"
+                   th:classappend="${#fields.hasErrors('birthday')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('birthday')}" th:errors="*{birthday}"></span>
+        </div>
+
+        <div class="field">
+            <label for="genderId">Giới tính</label>
+            <select id="genderId" th:field="*{genderId}"
+                    th:classappend="${#fields.hasErrors('genderId')} ? 'invalid'">
+                <option th:each="g : ${genders}" th:value="${g.id}" th:text="${g.genderName}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('genderId')}" th:errors="*{genderId}"></span>
+        </div>
+
+        <div class="field">
+            <label for="address">Địa chỉ</label>
+            <input type="text" id="address" th:field="*{address}"
+                   th:classappend="${#fields.hasErrors('address')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span>
+        </div>
+
+        <div class="field">
+            <label for="phone">Số điện thoại</label>
+            <input type="text" id="phone" th:field="*{phone}" inputmode="numeric"
+                   th:classappend="${#fields.hasErrors('phone')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+        </div>
+
+        <div class="field">
+            <label for="email">Email</label>
+            <input type="text" id="email" th:field="*{email}" autocomplete="email"
+                   th:classappend="${#fields.hasErrors('email')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+        </div>
+
+        <div class="actions">
+            <button type="submit">Lưu thay đổi</button>
+            <a class="button secondary" th:href="@{/profile}">Hủy</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

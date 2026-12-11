@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin cá nhân</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+</head>
+<body>
+<main>
+    <h1>Thông tin cá nhân</h1>
+
+    <p class="notice ok" th:if="${message != null}" th:text="${message}"></p>
+
+    <div class="panel">
+        <dl>
+            <dt>Mã nhân viên</dt><dd th:text="${profile.employeeCode}"></dd>
+            <dt>Họ và tên</dt><dd th:text="${profile.fullName}"></dd>
+            <dt>Ngày sinh</dt><dd th:text="${profile.birthday}"></dd>
+            <dt>Giới tính</dt><dd th:text="${profile.genderName}"></dd>
+            <dt>Chức vụ</dt><dd th:text="${profile.positionName}"></dd>
+            <dt>Trạng thái</dt><dd th:text="${profile.employeeStatusName}"></dd>
+            <dt>Địa chỉ</dt><dd th:text="${profile.address}"></dd>
+            <dt>Số điện thoại</dt><dd th:text="${profile.phone}"></dd>
+            <dt>Email</dt><dd th:text="${profile.email}"></dd>
+        </dl>
+        <div class="actions">
+            <a class="button" th:href="@{/profile/edit}">Sửa thông tin</a>
+            <a class="button secondary" th:href="@{/profile/change-password}">Đổi mật khẩu</a>
+            <a class="button secondary" th:href="@{/}">Trang chủ</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

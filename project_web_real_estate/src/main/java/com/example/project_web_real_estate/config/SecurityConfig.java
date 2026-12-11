@@ -39,12 +39,11 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .authorizeHttpRequests((authorizeHttpRequests) ->
-                        authorizeHttpRequests
-                                .requestMatchers("/", "/login", "/403", "/*/detail", "/css/**", "/js/**").permitAll()
-                                .requestMatchers("/administrator/employees/**", "/administrator/statistical/**", "/administrator/notifications/*").hasRole("ADMIN")
-                                .requestMatchers("/administrator/customers/**", "/administrator/statistical", "/administrator/customerTypeAssignments/**", "/administrator/notifications", "/administrator/realEstates/**", "/administrator/customerNeeds/**", "/administrator/formDocuments/**", "/administrator/transactions/**").hasAnyRole("ADMIN", "EMPLOYEE")
-                                .requestMatchers("/logout").authenticated())
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/", "/login", "/403", "/error", "/css/**", "/js/**", "/images/**").permitAll()
+                        .requestMatchers("/administrator/employees/**", "/administrator/statistical/**", "/administrator/notifications/*").hasRole("ADMIN")
+                        .requestMatchers("/administrator/customers/**", "/administrator/statistical", "/administrator/customerTypeAssignments/**", "/administrator/notifications", "/administrator/realEstates/**", "/administrator/customerNeeds/**", "/administrator/formDocuments/**", "/administrator/transactions/**").hasAnyRole("ADMIN", "EMPLOYEE")
+                        .anyRequest().authenticated())
                 .formLogin(form -> form
                         .usernameParameter("username")
                         .passwordParameter("password")
