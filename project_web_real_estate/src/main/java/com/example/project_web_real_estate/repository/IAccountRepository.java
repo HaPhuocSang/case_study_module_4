@@ -11,4 +11,6 @@ import java.util.Optional;
 public interface IAccountRepository extends JpaRepository<Account, String> {
     @Query("select a from Account a where a.username = :username and a.isDeleted = false")
     Optional<Account> findByUsername(String username);
+
+    boolean existsByUsername(String username);
 }

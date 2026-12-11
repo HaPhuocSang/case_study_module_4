@@ -16,7 +16,7 @@ public class Account {
     @Id
     private String username;
     private String password;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
     @Column(name = "is_deleted", nullable = false)
