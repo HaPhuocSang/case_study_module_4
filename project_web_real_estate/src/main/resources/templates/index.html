@@ -1,10 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ (tạm)</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
 </head>
 <body>
-
+<main>
+    <h1>Trang chủ (bản tạm để kiểm thử)</h1>
+    <div class="panel">
+        <ul class="links">
+            <li><a th:href="@{/profile}">Thông tin cá nhân</a></li>
+            <li><a th:href="@{/profile/edit}">Sửa thông tin cá nhân</a></li>
+            <li><a th:href="@{/profile/change-password}">Đổi mật khẩu</a></li>
+            <li><a th:href="@{/administrator/employees}">Quản lý nhân viên (chỉ Admin, Nhân viên sẽ ra 403)</a></li>
+        </ul>
+        <form class="actions" th:action="@{/logout}" method="post">
+            <button type="submit" class="secondary">Đăng xuất</button>
+        </form>
+    </div>
+</main>
 </body>
 </html>

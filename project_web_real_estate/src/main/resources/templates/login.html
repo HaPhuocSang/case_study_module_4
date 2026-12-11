@@ -1,57 +1,36 @@
-
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng nhập</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
 </head>
 <body>
-<h2>Đăng nhập hệ thống</h2>
+<main>
+    <h1>Đăng nhập hệ thống</h1>
 
-<p th:if="${param.error}" style="color: red;">
-    Đăng nhập thất bại. Vui lòng kiểm tra username và password.
-</p>
+    <p class="notice bad" th:if="${errorMessage != null}" th:text="${errorMessage}"></p>
+    <p class="notice ok" th:if="${successMessage != null}" th:text="${successMessage}"></p>
+    <p class="notice ok" th:if="${param.logout}">Bạn đã đăng xuất thành công.</p>
 
-<p th:if="${param.logout}" style="color: green;">
-    Bạn đã đăng xuất thành công.
-</p>
-
-<form th:action="@{/login}" method="post">
-    <div>
-        <label for="username">Username:</label>
-        <input
-                type="text"
-                id="username"
-                name="username"
-                required
-                autofocus>
-    </div>
-
-    <br>
-
-    <div>
-        <label for="password">Password:</label>
-        <input
-                type="password"
-                id="password"
-                name="password"
-                required>
-    </div>
-
-    <br>
-
-    <div>
-        <input
-                type="checkbox"
-                id="rememberMe"
-                name="rememberMe">
-        <label for="rememberMe">Remember me</label>
-    </div>
-
-    <br>
-
-    <button type="submit">Đăng nhập</button>
-</form>
+    <!-- Không dùng thuộc tính required: để server trả đúng các thông báo "Xin mời nhập..." theo SRS -->
+    <form class="panel" th:action="@{/login}" method="post">
+        <div class="field">
+            <label for="username">Tài khoản</label>
+            <input type="text" id="username" name="username" autocomplete="username" autofocus>
+        </div>
+        <div class="field">
+            <label for="password">Mật khẩu</label>
+            <input type="password" id="password" name="password" autocomplete="current-password">
+        </div>
+        <div class="field">
+            <label>
+                <input type="checkbox" id="rememberMe" name="rememberMe"> Nhớ mật khẩu
+            </label>
+        </div>
+        <button type="submit">Đăng nhập</button>
+    </form>
+</main>
 </body>
 </html>

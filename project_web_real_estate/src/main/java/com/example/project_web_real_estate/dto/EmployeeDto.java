@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -16,7 +17,10 @@ import java.time.LocalDateTime;
 public class EmployeeDto {
     private String employeeCode;
     @NotBlank(message = "Tên nhân viên không được để trống!")
+    @Size(max = 100, message = "Họ và tên tối đa 100 ký tự")
+    @Pattern(regexp = "^[\\p{L} ]*$", message = "Họ và tên không được chứa ký tự đặc biệt")
     private String fullName;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @NotNull(message = "Ngày sinh không được để trống!")
     @Past(message = "Ngày sinh phải là ngày trong quá khứ!")
     private LocalDate birthday;
@@ -41,8 +45,5 @@ public class EmployeeDto {
     @NotNull(message = "Giới tính nhân viên không được để trống!")
     private Long genderId;
     private String genderName;
-    @NotNull(message = "Vai trò không được để trống!")
-    private Long roleId;
-    private String roleName;
     private Boolean isDeleted;
 }

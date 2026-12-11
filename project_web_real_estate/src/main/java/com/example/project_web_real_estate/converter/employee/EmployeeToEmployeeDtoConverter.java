@@ -9,6 +9,6 @@ import org.springframework.stereotype.Component;
 public class EmployeeToEmployeeDtoConverter implements Converter<Employee, EmployeeDto> {
     @Override
     public EmployeeDto convert(Employee employee) {
-        return new  EmployeeDto(employee.getEmployeeCode(), employee.getFullName(), employee.getBirthday(), employee.getAddress(), employee.getEmail(), employee.getPhone(), employee.getCreatedAt(), employee.getUpdatedAt(), employee.getAccount().getUsername(), employee.getEmployeeStatus().getId(), employee.getEmployeeStatus().getEmployeeStatusName(), employee.getPosition().getId(), employee.getPosition().getPositionName(), employee.getGender().getId(), employee.getGender().getGenderName(), employee.getAccount().getRole().getId(), employee.getAccount().getRole().getRoleName(), employee.getAccount().getIsDeleted());
+        return new  EmployeeDto(employee.getEmployeeCode(), employee.getFullName(), employee.getBirthday(), employee.getAddress(), employee.getEmail(), employee.getPhone(), employee.getCreatedAt(), employee.getUpdatedAt(), employee.getAccount().getUsername(), employee.getEmployeeStatus().getId(), employee.getEmployeeStatus().getEmployeeStatusName(), employee.getPosition().getId(), employee.getPosition().getPositionName(), employee.getGender().getId(), employee.getGender().getGenderName(), employee.getAccount().getIsDeleted());
     }
 }

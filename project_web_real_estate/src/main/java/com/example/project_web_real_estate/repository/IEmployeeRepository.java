@@ -16,4 +16,6 @@ public interface IEmployeeRepository extends JpaRepository<Employee, String> {
     Page<Employee> searchEmployees(@Param("employeeCode") String employeeCode, @Param("fullName") String fullName, @Param("email") String email, @Param("positionId") Long positionId, Pageable pageable);
     @Query("SELECT e FROM Employee e JOIN e.account a WHERE e.employeeCode = :employeeCode AND a.isDeleted = false AND a.role.roleName <> 'ROLE_ADMIN'")
     Employee findEmployeeNotDeleted(@Param("employeeCode") String employeeCode);
+    @Query("SELECT e FROM Employee e JOIN e.account a WHERE a.username = :username AND a.isDeleted = false")
+    Employee findEmployeeNotDeletedByAccountUsername(@Param("username") String username);
 }
