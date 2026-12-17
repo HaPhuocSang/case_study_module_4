@@ -29,7 +29,7 @@ public class ProfileService implements IProfileService {
     private Employee findEmployee(String username) {
         Employee employee = employeeRepository.findEmployeeNotDeletedByAccountUsername(username);
         if (employee == null) {
-            throw new IllegalStateException("KhÙng tÏm th?y nh‚n viÍn n‡y!");
+            throw new IllegalStateException("Kh√¥ng t√¨m th·∫•y nh√¢n vi√™n n√†y!");
         }
         return employee;
     }
@@ -55,7 +55,7 @@ public class ProfileService implements IProfileService {
     @Transactional
     public void updateProfile(String username, ProfileDto profileDto) {
         Employee employee = findEmployee(username);
-        Gender gender = genderRepository.findById(profileDto.getGenderId()).orElseThrow(() -> new IllegalArgumentException("Gi?i tÌnh khÙng h?p l?!"));
+        Gender gender = genderRepository.findById(profileDto.getGenderId()).orElseThrow(() -> new IllegalArgumentException("Gi·ªõi t√≠nh kh√¥ng h·ª£p l√™!"));
         employee.setFullName(profileDto.getFullName().trim());
         employee.setBirthday(profileDto.getBirthday());
         employee.setEmail(profileDto.getEmail().trim());
@@ -67,7 +67,7 @@ public class ProfileService implements IProfileService {
 
     @Override
     public void changePassword(String username, ChangePasswordDto changePasswordDto) {
-        Account account = accountRepository.findByUsername(username).orElseThrow(() -> new IllegalStateException("KhÙng tÏm th?y t‡i kho?n!"));
+        Account account = accountRepository.findByUsername(username).orElseThrow(() -> new IllegalStateException("Kh√¥ng t√¨m th·∫•y t√†i kho·∫£n!"));
         account.setPassword(passwordEncoder.encode(changePasswordDto.getNewPassword()));
         accountRepository.save(account);
     }
