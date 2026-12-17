@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thống kê</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+</head>
+<body>
+<main style="max-width: 56rem">
+    <h1>Thống kê</h1>
+
+    <form class="panel" th:action="@{/administrator/statistical}" method="get">
+        <div class="field">
+            <label for="year">Năm</label>
+            <select id="year" name="year">
+                <option th:each="y : ${years}" th:value="${y}" th:text="${y}"
+                        th:selected="${y == statistical.year}"></option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="month">Tháng</label>
+            <select id="month" name="month">
+                <option value="">-- Cả năm --</option>
+                <option th:each="m : ${months}" th:value="${m}" th:text="${m}"
+                        th:selected="${statistical.month != null and m == statistical.month}"></option>
+            </select>
+        </div>
+        <button type="submit">Xem thống kê</button>
+    </form>
+
+    <div class="panel" style="margin-top: 1rem">
+        <p>Số giao dịch thành công: <strong th:text="${statistical.successCount}"></strong></p>
+        <p>Tổng giá trị giao dịch:
+            <strong th:text="${#numbers.formatDecimal(statistical.totalDealValue, 1, 'POINT', 0, 'COMMA')}"></strong> đồng</p>
+        <p>Tổng thu nhập:
+            <strong th:text="${#numbers.formatDecimal(statistical.totalIncome, 1, 'POINT', 0, 'COMMA')}"></strong> đồng</p>
+    </div>
+
+    <table border="1" style="margin-top: 1rem; width: 100%">
+        <tr>
+            <th>Ngày</th><th>Vị trí</th><th>Giá cả (đồng)</th>
+            <th>Tỷ lệ hoa hồng (%)</th><th>Lợi nhuận (đồng)</th>
+        </tr>
+        <tr th:each="r : ${statistical.rows}">
+            <td th:text="${r.date}"></td>
+            <td th:text="${r.location}"></td>
+            <td th:text="${#numbers.formatDecimal(r.dealValue, 1, 'POINT', 0, 'COMMA')}"></td>
+            <td th:text="${r.commissionRate}"></td>
+            <td th:text="${#numbers.formatDecimal(r.income, 1, 'POINT', 0, 'COMMA')}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(statistical.rows)}">
+            <td colspan="5">Chưa có giao dịch thành công trong kỳ này.</td>
+        </tr>
+    </table>
+
+    <h2 th:text="'Số giao dịch thành công năm ' + ${statistical.year}"></h2>
+    <table border="1">
+        <tr><th th:each="c, st : ${statistical.monthlyCounts}" th:text="'T' + ${st.count}"></th></tr>
+        <tr><td th:each="c : ${statistical.monthlyCounts}" th:text="${c}"></td></tr>
+    </table>
+    <!-- Ngày 8: vẽ biểu đồ bằng Chart.js từ mảng monthlyCounts -->
+
+    <p><a class="button secondary" th:href="@{/}">Trang chủ</a></p>
+</main>
+</body>
+</html>

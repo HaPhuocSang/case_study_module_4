@@ -57,7 +57,7 @@ public class FormDocumentService implements IFormDocumentService {
 
     @Override
     public Page<FormDocumentDto> findAll(Integer page, Integer size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by("updatedAt").descending());
+        Pageable pageable = PageRequest.of(Math.max(page, 0), size, Sort.by("updatedAt").descending());
         return formDocumentRepository.findAll(pageable).map(formDocumentToFormDocumentDtoConverter::convert);
     }
 

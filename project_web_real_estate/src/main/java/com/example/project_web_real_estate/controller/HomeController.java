@@ -34,7 +34,7 @@ public class HomeController {
     }
 
     @GetMapping("/support/{topic}/detail")
-    public String support(@PathVariable("topic") String topic, Model model, Authentication authentication) {
+    public String support(@PathVariable("topic") String topic) {
         return SUPPORT_TOPICS.contains(topic) ? "support/" + topic : "redirect:/support";
     }
 }

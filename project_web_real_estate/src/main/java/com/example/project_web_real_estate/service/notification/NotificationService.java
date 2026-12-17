@@ -38,14 +38,14 @@ public class NotificationService implements INotificationService{
 
     @Override
     public Page<NotificationDto> findAll(Integer page, Integer size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by("updatedAt").descending());
+        Pageable pageable = PageRequest.of(Math.max(page, 0), size, Sort.by("updatedAt").descending());
         return notificationRepository.findAllNotDeleted(pageable).map(notificationToNotificationDtoConverter::convert);
     }
 
     @Override
     public Page<NotificationDto> findAllNotificationsUntilNow(Integer page, Integer size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by("updatedAt").descending());
-        return notificationRepository.findAllPublished(pageable).map(notificationToNotificationDtoConverter::convert);
+        Pageable pageable = PageRequest.of(Math.max(page, 0), size, Sort.by("updatedAt").descending());
+        return notificationRepository.findAllPublished(LocalDateTime.now(), pageable).map(notificationToNotificationDtoConverter::convert);
     }
 
     @Override
