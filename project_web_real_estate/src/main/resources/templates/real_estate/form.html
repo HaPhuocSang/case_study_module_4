@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${realEstateDto.id == null} ? 'Thêm bất động sản' : 'Sửa bất động sản'">Bất động sản</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+    <link rel="stylesheet" th:href="@{/css/b-common.css}">
+</head>
+<body>
+<main>
+    <h1 th:text="${realEstateDto.id == null} ? 'Thêm bất động sản' : 'Sửa bất động sản'"></h1>
+
+    <form class="panel" th:object="${realEstateDto}" method="post" novalidate
+          th:action="${realEstateDto.id == null} ? @{/administrator/realEstates/create} : @{/administrator/realEstates/update}">
+        <input type="hidden" th:field="*{id}">
+
+        <div th:if="${#fields.hasGlobalErrors()}">
+            <p class="notice bad" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+        </div>
+
+        <div class="field">
+            <label for="title">Tiêu đề</label>
+            <input type="text" id="title" th:field="*{title}" 
+                   th:classappend="${#fields.hasErrors('title')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+        </div>
+
+        <div class="field">
+            <label for="typeId">Loại bất động sản</label>
+            <select id="typeId" th:field="*{typeId}" th:classappend="${#fields.hasErrors('typeId')} ? 'invalid'">
+                <option value="">-- Chọn loại --</option>
+                <option th:each="t : ${types}" th:value="${t.id}" th:text="${t.name}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('typeId')}" th:errors="*{typeId}"></span>
+        </div>
+
+        <div class="field">
+            <label for="sellerId">Khách hàng bán (chủ sở hữu)</label>
+            <select id="sellerId" th:field="*{sellerId}" th:classappend="${#fields.hasErrors('sellerId')} ? 'invalid'">
+                <option value="">-- Chọn khách hàng bán --</option>
+                <option th:each="s : ${sellers}" th:value="${s.id}" th:text="${s.fullName + ' - ' + s.phone}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('sellerId')}" th:errors="*{sellerId}"></span>
+        </div>
+
+        <div class="field">
+            <label for="city">Tỉnh/thành phố</label>
+            <input type="text" id="city" th:field="*{city}" 
+                   th:classappend="${#fields.hasErrors('city')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+        </div>
+        <div class="field">
+            <label for="district">Quận/huyện</label>
+            <input type="text" id="district" th:field="*{district}" 
+                   th:classappend="${#fields.hasErrors('district')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('district')}" th:errors="*{district}"></span>
+        </div>
+        <div class="field">
+            <label for="ward">Phường/xã</label>
+            <input type="text" id="ward" th:field="*{ward}" 
+                   th:classappend="${#fields.hasErrors('ward')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('ward')}" th:errors="*{ward}"></span>
+        </div>
+        <div class="field">
+            <label for="addressDetail">Địa chỉ chi tiết</label>
+            <input type="text" id="addressDetail" th:field="*{addressDetail}" 
+                   th:classappend="${#fields.hasErrors('addressDetail')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('addressDetail')}" th:errors="*{addressDetail}"></span>
+        </div>
+
+        <div class="field">
+            <label for="directionId">Hướng</label>
+            <select id="directionId" th:field="*{directionId}">
+                <option value="">-- Không xác định --</option>
+                <option th:each="d : ${directions}" th:value="${d.id}" th:text="${d.name}"></option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="area">Diện tích (m²)</label>
+            <input type="text" id="area" th:field="*{area}" inputmode="decimal"
+                   th:classappend="${#fields.hasErrors('area')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('area')}" th:errors="*{area}"></span>
+        </div>
+        <div class="field">
+            <label for="unitPrice">Giá mỗi m² (₫)</label>
+            <input type="text" id="unitPrice" th:field="*{unitPrice}" inputmode="numeric"
+                   th:classappend="${#fields.hasErrors('unitPrice')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('unitPrice')}" th:errors="*{unitPrice}"></span>
+        </div>
+
+        <div class="field" th:if="${realEstateDto.id != null}">
+            <label for="statusId">Trạng thái</label>
+            <select id="statusId" th:field="*{statusId}">
+                <option th:each="s : ${statuses}" th:if="${s.code != 'SOLD'}" th:value="${s.id}" th:text="${s.name}"></option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="note">Ghi chú</label>
+            <textarea id="note" rows="3" th:field="*{note}"></textarea>
+            <span class="error" th:if="${#fields.hasErrors('note')}" th:errors="*{note}"></span>
+        </div>
+
+        <div class="actions">
+            <button type="submit" th:text="${realEstateDto.id == null} ? 'Thêm mới' : 'Lưu thay đổi'">Lưu</button>
+            <a class="button secondary" th:href="@{/administrator/realEstates}">Hủy</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

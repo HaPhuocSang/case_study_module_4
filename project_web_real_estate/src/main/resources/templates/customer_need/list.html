@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý nhu cầu</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+    <link rel="stylesheet" th:href="@{/css/b-common.css}">
+</head>
+<body>
+<main class="wide">
+    <div class="top-bar">
+        <h1>Quản lý nhu cầu mua</h1>
+        <div class="actions">
+            <a class="button" th:href="@{/administrator/customerNeeds/create}">Thêm nhu cầu</a>
+            <a class="button secondary" th:href="@{/}">Trang chủ</a>
+        </div>
+    </div>
+
+    <p class="notice ok" th:if="${message != null}" th:text="${message}"></p>
+    <p class="notice bad" th:if="${error != null}" th:text="${error}"></p>
+
+    <form class="filters panel" th:action="@{/administrator/customerNeeds}" method="get">
+        <div class="field">
+            <label for="keyword">Khách hàng</label>
+            <input type="text" id="keyword" name="keyword" th:value="${keyword}" placeholder="Họ tên hoặc số điện thoại">
+        </div>
+        <div class="field">
+            <label for="typeId">Loại</label>
+            <select id="typeId" name="typeId">
+                <option value="">Tất cả</option>
+                <option th:each="t : ${types}" th:value="${t.id}" th:text="${t.name}" th:selected="${t.id == typeId}"></option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="statusId">Trạng thái</label>
+            <select id="statusId" name="statusId">
+                <option value="">Tất cả</option>
+                <option th:each="s : ${statuses}" th:value="${s.id}" th:text="${s.name}" th:selected="${s.id == statusId}"></option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="city">Tỉnh/thành phố</label>
+            <input type="text" id="city" name="city" th:value="${city}">
+        </div>
+        <div class="field">
+            <label for="district">Quận/huyện</label>
+            <input type="text" id="district" name="district" th:value="${district}">
+        </div>
+        <div class="actions">
+            <button type="submit">Tìm kiếm</button>
+            <a class="button secondary" th:href="@{/administrator/customerNeeds}">Xóa lọc</a>
+        </div>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Khách hàng</th>
+            <th>Loại</th>
+            <th>Khu vực</th>
+            <th>Diện tích</th>
+            <th>Ngân sách tối đa</th>
+            <th>Trạng thái</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="n : ${needDtoPage.content}">
+            <td th:text="${n.customerName}"></td>
+            <td th:text="${n.typeName}"></td>
+            <td th:text="${(n.district != null and !n.district.isEmpty() ? n.district + ', ' : '') + n.city}"></td>
+            <td th:text="${n.minArea + ' - ' + n.maxArea + ' m²'}"></td>
+            <td th:text="${#numbers.formatDecimal(n.budget, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></td>
+            <td><span class="badge" th:text="${n.statusName}"></span></td>
+            <td class="row-actions">
+                <a class="button secondary small" th:href="@{/administrator/customerNeeds/{id}/detail(id=${n.id})}">Chi tiết</a>
+                <a class="button secondary small" th:if="${n.statusCode != 'FULFILLED'}" th:href="@{/administrator/customerNeeds/{id}/update(id=${n.id})}">Sửa</a>
+                <form th:action="@{/administrator/customerNeeds/delete}" method="post"
+                      onsubmit="return confirm('Bạn có chắc muốn xóa nhu cầu này?')">
+                    <input type="hidden" name="id" th:value="${n.id}">
+                    <button type="submit" class="danger small">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${needDtoPage.empty}">
+            <td colspan="7" class="empty">Không có nhu cầu phù hợp.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pager" th:if="${needDtoPage.totalPages > 1}">
+        <a class="button secondary small" th:if="${needDtoPage.hasPrevious()}"
+           th:href="@{/administrator/customerNeeds(page=${page - 1}, keyword=${keyword}, typeId=${typeId}, statusId=${statusId}, city=${city}, district=${district})}">‹ Trước</a>
+        <span th:text="${'Trang ' + (page + 1) + ' / ' + needDtoPage.totalPages}"></span>
+        <a class="button secondary small" th:if="${needDtoPage.hasNext()}"
+           th:href="@{/administrator/customerNeeds(page=${page + 1}, keyword=${keyword}, typeId=${typeId}, statusId=${statusId}, city=${city}, district=${district})}">Sau ›</a>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý bất động sản</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+    <link rel="stylesheet" th:href="@{/css/b-common.css}">
+</head>
+<body>
+<main class="wide">
+    <div class="top-bar">
+        <h1>Quản lý bất động sản</h1>
+        <div class="actions">
+            <a class="button" th:href="@{/administrator/realEstates/create}">Thêm bất động sản</a>
+            <a class="button secondary" th:href="@{/}">Trang chủ</a>
+        </div>
+    </div>
+
+    <p class="notice ok" th:if="${message != null}" th:text="${message}"></p>
+    <p class="notice bad" th:if="${error != null}" th:text="${error}"></p>
+
+    <form class="filters panel" th:action="@{/administrator/realEstates}" method="get">
+        <div class="field">
+            <label for="keyword">Từ khóa</label>
+            <input type="text" id="keyword" name="keyword" th:value="${keyword}" placeholder="Tiêu đề hoặc địa chỉ">
+        </div>
+        <div class="field">
+            <label for="typeId">Loại</label>
+            <select id="typeId" name="typeId">
+                <option value="">Tất cả</option>
+                <option th:each="t : ${types}" th:value="${t.id}" th:text="${t.name}" th:selected="${t.id == typeId}"></option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="statusId">Trạng thái</label>
+            <select id="statusId" name="statusId">
+                <option value="">Tất cả</option>
+                <option th:each="s : ${statuses}" th:value="${s.id}" th:text="${s.name}" th:selected="${s.id == statusId}"></option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="city">Tỉnh/thành phố</label>
+            <input type="text" id="city" name="city" th:value="${city}">
+        </div>
+        <div class="field">
+            <label for="district">Quận/huyện</label>
+            <input type="text" id="district" name="district" th:value="${district}">
+        </div>
+        <div class="actions">
+            <button type="submit">Tìm kiếm</button>
+            <a class="button secondary" th:href="@{/administrator/realEstates}">Xóa lọc</a>
+        </div>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Tiêu đề</th>
+            <th>Loại</th>
+            <th>Khu vực</th>
+            <th>Diện tích</th>
+            <th>Tổng giá</th>
+            <th>Chủ sở hữu</th>
+            <th>Trạng thái</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${realEstateDtoPage.content}">
+            <td th:text="${r.title}"></td>
+            <td th:text="${r.typeName}"></td>
+            <td th:text="${r.district + ', ' + r.city}"></td>
+            <td th:text="${r.area + ' m²'}"></td>
+            <td th:text="${#numbers.formatDecimal(r.totalPrice, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></td>
+            <td th:text="${r.sellerName}"></td>
+            <td><span class="badge" th:text="${r.statusName}"></span></td>
+            <td class="row-actions">
+                <a class="button secondary small" th:href="@{/administrator/realEstates/{id}/detail(id=${r.id})}">Chi tiết</a>
+                <a class="button secondary small" th:if="${r.statusCode != 'SOLD'}" th:href="@{/administrator/realEstates/{id}/update(id=${r.id})}">Sửa</a>
+                <form th:action="@{/administrator/realEstates/delete}" method="post"
+                      onsubmit="return confirm('Bạn có chắc muốn xóa bất động sản này?')">
+                    <input type="hidden" name="id" th:value="${r.id}">
+                    <button type="submit" class="danger small">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${realEstateDtoPage.empty}">
+            <td colspan="8" class="empty">Không có bất động sản phù hợp.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pager" th:if="${realEstateDtoPage.totalPages > 1}">
+        <a class="button secondary small" th:if="${realEstateDtoPage.hasPrevious()}"
+           th:href="@{/administrator/realEstates(page=${page - 1}, keyword=${keyword}, typeId=${typeId}, statusId=${statusId}, city=${city}, district=${district})}">‹ Trước</a>
+        <span th:text="${'Trang ' + (page + 1) + ' / ' + realEstateDtoPage.totalPages}"></span>
+        <a class="button secondary small" th:if="${realEstateDtoPage.hasNext()}"
+           th:href="@{/administrator/realEstates(page=${page + 1}, keyword=${keyword}, typeId=${typeId}, statusId=${statusId}, city=${city}, district=${district})}">Sau ›</a>
+    </div>
+</main>
+</body>
+</html>
