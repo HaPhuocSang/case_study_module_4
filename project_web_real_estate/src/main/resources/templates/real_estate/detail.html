@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết bất động sản</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+    <link rel="stylesheet" th:href="@{/css/b-common.css}">
+</head>
+<body>
+<main>
+    <h1>Chi tiết bất động sản</h1>
+    <p class="notice bad" th:if="${error != null}" th:text="${error}"></p>
+    <div class="panel">
+        <dl>
+            <dt>Tiêu đề</dt><dd th:text="${realEstateDto.title}"></dd>
+            <dt>Trạng thái</dt><dd><span class="badge" th:text="${realEstateDto.statusName}"></span></dd>
+            <dt>Loại</dt><dd th:text="${realEstateDto.typeName}"></dd>
+            <dt>Chủ sở hữu</dt>
+            <dd><a th:href="@{/administrator/customers/{id}/detail(id=${realEstateDto.sellerId})}"
+                   th:text="${realEstateDto.sellerName + ' - ' + realEstateDto.sellerPhone}"></a></dd>
+            <dt>Địa chỉ</dt><dd th:text="${realEstateDto.fullAddress}"></dd>
+            <dt>Hướng</dt><dd th:text="${realEstateDto.directionName}"></dd>
+            <dt>Diện tích</dt><dd th:text="${realEstateDto.area + ' m²'}"></dd>
+            <dt>Giá mỗi m²</dt>
+            <dd th:text="${#numbers.formatDecimal(realEstateDto.unitPrice, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></dd>
+            <dt>Tổng giá</dt>
+            <dd th:text="${#numbers.formatDecimal(realEstateDto.totalPrice, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></dd>
+            <dt>Ghi chú</dt><dd th:text="${realEstateDto.note}"></dd>
+            <dt>Ngày tạo</dt>
+            <dd th:text="${realEstateDto.createdAt != null} ? ${#temporals.format(realEstateDto.createdAt, 'dd/MM/yyyy HH:mm')} : ''"></dd>
+            <dt>Cập nhật lần cuối</dt>
+            <dd th:text="${realEstateDto.updatedAt != null} ? ${#temporals.format(realEstateDto.updatedAt, 'dd/MM/yyyy HH:mm')} : ''"></dd>
+        </dl>
+        <div class="actions">
+            <a class="button" th:if="${realEstateDto.statusCode != 'SOLD'}" th:href="@{/administrator/realEstates/{id}/update(id=${realEstateDto.id})}">Sửa</a>
+            <a class="button secondary" th:href="@{/administrator/realEstates}">Quay lại danh sách</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

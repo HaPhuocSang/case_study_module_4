@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết nhu cầu</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+    <link rel="stylesheet" th:href="@{/css/b-common.css}">
+</head>
+<body>
+<main>
+    <h1>Chi tiết nhu cầu mua</h1>
+    <p class="notice ok" th:if="${message != null}" th:text="${message}"></p>
+    <p class="notice bad" th:if="${error != null}" th:text="${error}"></p>
+    <div class="panel">
+        <dl>
+            <dt>Khách hàng</dt>
+            <dd><a th:href="@{/administrator/customers/{id}/detail(id=${needDto.customerId})}"
+                   th:text="${needDto.customerName + ' - ' + needDto.customerPhone}"></a></dd>
+            <dt>Trạng thái</dt><dd><span class="badge" th:text="${needDto.statusName}"></span></dd>
+            <dt>Loại bất động sản</dt><dd th:text="${needDto.typeName}"></dd>
+            <dt>Tỉnh/thành phố</dt><dd th:text="${needDto.city}"></dd>
+            <dt>Quận/huyện</dt><dd th:text="${needDto.district != null} ? ${needDto.district} : 'Mọi quận/huyện'"></dd>
+            <dt>Hướng</dt><dd th:text="${needDto.directionName != null} ? ${needDto.directionName} : 'Không yêu cầu'"></dd>
+            <dt>Diện tích</dt><dd th:text="${needDto.minArea + ' - ' + needDto.maxArea + ' m²'}"></dd>
+            <dt>Ngân sách tối đa</dt>
+            <dd th:text="${#numbers.formatDecimal(needDto.budget, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></dd>
+            <dt>Ngày tạo</dt>
+            <dd th:text="${needDto.createdAt != null} ? ${#temporals.format(needDto.createdAt, 'dd/MM/yyyy HH:mm')} : ''"></dd>
+            <dt>Cập nhật lần cuối</dt>
+            <dd th:text="${needDto.updatedAt != null} ? ${#temporals.format(needDto.updatedAt, 'dd/MM/yyyy HH:mm')} : ''"></dd>
+        </dl>
+        <div class="actions">
+            <a class="button" th:if="${needDto.statusCode != 'FULFILLED'}" th:href="@{/administrator/customerNeeds/{id}/update(id=${needDto.id})}">Sửa</a>
+            <a class="button secondary" th:href="@{/administrator/customerNeeds}">Quay lại danh sách</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

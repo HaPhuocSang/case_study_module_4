@@ -41,8 +41,8 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/login", "/403", "/error", "/css/**", "/js/**", "/images/**").permitAll()
-                        .requestMatchers("/administrator/employees/**", "/administrator/statistical/**", "/administrator/notifications/*").hasRole("ADMIN")
-                        .requestMatchers("/administrator/customers/**", "/administrator/statistical", "/administrator/customerTypeAssignments/**", "/administrator/notifications", "/administrator/realEstates/**", "/administrator/customerNeeds/**", "/administrator/formDocuments/**", "/administrator/transactions/**").hasAnyRole("ADMIN", "EMPLOYEE")
+                        .requestMatchers("/administrator/employees/**", "/administrator/statistical/**", "/administrator/notifications/**").hasRole("ADMIN")
+                        .requestMatchers("/administrator/customers/**", "/administrator/customerTypeAssignments/**", "/administrator/realEstates/**", "/administrator/customerNeeds/**", "/administrator/formDocuments/**", "/administrator/transactions/**").hasAnyRole("ADMIN", "EMPLOYEE")
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .usernameParameter("username")

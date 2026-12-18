@@ -15,25 +15,25 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class ProfileDto {
     private String employeeCode;
-    @NotBlank(message = "Xin m?i nh?p ??y ?? th�ng tin!")
-    @Size(max = 100, message = "H? v� t�n t?i ?a 100 k� t?!")
-    @Pattern(regexp = "^[\\p{L} ]*$", message = "H? v� t�n kh�ng ???c ch?a k� t? ??c bi?t!")
+    @NotBlank(message = "Họ và tên không được để trống!")
+    @Size(max = 100, message = "Họ và tên tối đa 100 kí tự!")
+    @Pattern(regexp = "^[\\p{L} ]*$", message = "Họ và tên không được chứa kí tự đặc biệt!")
     private String fullName;
     @DateTimeFormat(pattern = "yyyy-MM-dd")
-    @NotNull(message = "Ng�y sinh kh�ng ???c ?? tr?ng!")
-    @Past(message = "Ng�y sinh ph?i l� ng�y trong qu� kh?!")
+    @NotNull(message = "Ngày sinh không được để trống!")
+    @Past(message = "Ngày sinh phải là ngày trong quá khứ!")
     private LocalDate birthday;
-    @NotBlank(message = "??a ch? kh�ng ???c ?? tr?ng!")
+    @NotBlank(message = "Địa chỉ không được để trống!")
     private String address;
-    @Email(message = "Email kh�ng ?�ng ??nh d?ng!")
-    @NotBlank(message = "Email kh�ng ???c ?? tr?ng!")
+    @Email(message = "Email không đúng định dạng!")
+    @NotBlank(message = "Email không được để trống!")
     private String email;
-    @NotBlank(message = "S? ?i?n tho?i kh�ng ???c ?? tr?ng!")
-    @Pattern(regexp = "^0[0-9]{9}$", message = "S? ?i?n tho?i kh�ng ?�ng ??nh d?ng!")
+    @NotBlank(message = "Số điện thoại không được để trống!")
+    @Pattern(regexp = "^0[0-9]{9}$", message = "Số điện thoại không đúng định dạng!")
     private String phone;
     private String positionName;
     private String employeeStatusName;
-    @NotNull(message = "Xin m?i nh?p gi?i t�nh!")
+    @NotNull(message = "Xin mời nhập giới tính!")
     private Long genderId;
     private String genderName;
 }
