@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${needDto.id == null} ? 'Thêm nhu cầu' : 'Sửa nhu cầu'">Nhu cầu</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+    <link rel="stylesheet" th:href="@{/css/b-common.css}">
+</head>
+<body>
+<main>
+    <h1 th:text="${needDto.id == null} ? 'Thêm nhu cầu mua' : 'Sửa nhu cầu mua'"></h1>
+
+    <form class="panel" th:object="${needDto}" method="post" novalidate
+          th:action="${needDto.id == null} ? @{/administrator/customerNeeds/create} : @{/administrator/customerNeeds/update}">
+        <input type="hidden" th:field="*{id}">
+
+        <div th:if="${#fields.hasGlobalErrors()}">
+            <p class="notice bad" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+        </div>
+
+        <div class="field">
+            <label for="customerId">Khách hàng (người mua)</label>
+            <select id="customerId" th:field="*{customerId}" th:classappend="${#fields.hasErrors('customerId')} ? 'invalid'">
+                <option value="">-- Chọn khách hàng --</option>
+                <option th:each="b : ${buyers}" th:value="${b.id}" th:text="${b.fullName + ' - ' + b.phone}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('customerId')}" th:errors="*{customerId}"></span>
+        </div>
+
+        <div class="field">
+            <label for="typeId">Loại bất động sản</label>
+            <select id="typeId" th:field="*{typeId}" th:classappend="${#fields.hasErrors('typeId')} ? 'invalid'">
+                <option value="">-- Chọn loại --</option>
+                <option th:each="t : ${types}" th:value="${t.id}" th:text="${t.name}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('typeId')}" th:errors="*{typeId}"></span>
+        </div>
+
+        <div class="field">
+            <label for="city">Tỉnh/thành phố</label>
+            <input type="text" id="city" th:field="*{city}" 
+                   th:classappend="${#fields.hasErrors('city')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+        </div>
+        <div class="field">
+            <label for="district">Quận/huyện (để trống nếu chấp nhận mọi quận/huyện)</label>
+            <input type="text" id="district" th:field="*{district}" 
+                   th:classappend="${#fields.hasErrors('district')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('district')}" th:errors="*{district}"></span>
+        </div>
+
+        <div class="field">
+            <label for="directionId">Hướng mong muốn</label>
+            <select id="directionId" th:field="*{directionId}">
+                <option value="">-- Không yêu cầu --</option>
+                <option th:each="d : ${directions}" th:value="${d.id}" th:text="${d.name}"></option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="minArea">Diện tích tối thiểu (m²)</label>
+            <input type="text" id="minArea" th:field="*{minArea}" inputmode="decimal"
+                   th:classappend="${#fields.hasErrors('minArea')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('minArea')}" th:errors="*{minArea}"></span>
+        </div>
+        <div class="field">
+            <label for="maxArea">Diện tích tối đa (m²)</label>
+            <input type="text" id="maxArea" th:field="*{maxArea}" inputmode="decimal"
+                   th:classappend="${#fields.hasErrors('maxArea')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('maxArea')}" th:errors="*{maxArea}"></span>
+        </div>
+        <div class="field">
+            <label for="budget">Ngân sách tối đa (₫)</label>
+            <input type="text" id="budget" th:field="*{budget}" inputmode="numeric"
+                   th:classappend="${#fields.hasErrors('budget')} ? 'invalid'">
+            <span class="error" th:if="${#fields.hasErrors('budget')}" th:errors="*{budget}"></span>
+        </div>
+
+        <div class="field" th:if="${needDto.id != null}">
+            <label for="statusId">Trạng thái</label>
+            <select id="statusId" th:field="*{statusId}">
+                <option th:each="s : ${statuses}" th:if="${s.code != 'FULFILLED'}" th:value="${s.id}" th:text="${s.name}"></option>
+            </select>
+        </div>
+
+        <div class="actions">
+            <button type="submit" th:text="${needDto.id == null} ? 'Thêm mới' : 'Lưu thay đổi'">Lưu</button>
+            <a class="button secondary" th:href="@{/administrator/customerNeeds}">Hủy</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

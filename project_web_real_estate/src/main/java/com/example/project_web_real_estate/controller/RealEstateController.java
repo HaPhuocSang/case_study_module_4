@@ -2,7 +2,9 @@ package com.example.project_web_real_estate.controller;
 
 import com.example.project_web_real_estate.dto.RealEstateDto;
 import com.example.project_web_real_estate.service.real_estate.IRealEstateService;
+import com.example.project_web_real_estate.service.real_estate_image.IRealEstateImageService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -13,14 +15,18 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @RequestMapping("/administrator/realEstates")
 public class RealEstateController {
     private final IRealEstateService realEstateService;
+    private final IRealEstateImageService imageService;
 
-    public RealEstateController(IRealEstateService realEstateService) {
+    public RealEstateController(IRealEstateService realEstateService, IRealEstateImageService imageService) {
         this.realEstateService = realEstateService;
+        this.imageService = imageService;
     }
 
     @GetMapping
     public String realEstatePage(@RequestParam(defaultValue = "") String keyword, @RequestParam(required = false) Long typeId, @RequestParam(required = false) Long statusId, @RequestParam(defaultValue = "") String city, @RequestParam(defaultValue = "") String district, @RequestParam(defaultValue = "0") Integer page, Model model) {
-        model.addAttribute("realEstateDtoPage", realEstateService.search(keyword, typeId, statusId, city, district, page, 10));
+        Page<RealEstateDto> realEstateDtoPage = realEstateService.search(keyword, typeId, statusId, city, district, page, 10);
+        model.addAttribute("realEstateDtoPage", realEstateDtoPage);
+        model.addAttribute("primaryImages", imageService.findPrimaryImageUrls(realEstateDtoPage.getContent().stream().map(RealEstateDto::getId).toList()));
         model.addAttribute("page", page);
         model.addAttribute("keyword", keyword);
         model.addAttribute("typeId", typeId);
@@ -86,6 +92,7 @@ public class RealEstateController {
     @GetMapping("/{id}/detail")
     public String showDetail(@PathVariable("id") Long id, Model model) {
         model.addAttribute("realEstateDto", realEstateService.findById(id));
+        model.addAttribute("images", imageService.findByRealEstateId(id));
         return "real_estate/detail";
     }
 
