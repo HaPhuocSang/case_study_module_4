@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chi tiết thông báo | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='notification', pageTitle='Chi tiết thông báo'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">NOTIFICATION DETAIL</div>
+                    <h1>Chi tiết thông báo</h1>
+                </div>
+                <a class="admin-btn admin-btn-outline" th:href="@{/administrator/notifications}">← Danh sách</a>
+            </div>
+            <article class="management-card">
+                <span class="admin-badge" th:text="${notification.notificationTypeName}"></span>
+                <h2 th:text="${notification.title}"></h2>
+                <p class="muted">
+                    <span>Người tạo: </span>
+                    <strong th:text="${notification.employeeName}"></strong>
+                </p>
+                <p class="muted" th:text="${notification.notificationDate != null ?  #temporals.format(notification.notificationDate,'dd/MM/yyyy HH:mm') : '—'}"></p>
+                <hr>
+                <div style="white-space:pre-line;line-height:1.8" th:text="${notification.content}"></div>
+            </article>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

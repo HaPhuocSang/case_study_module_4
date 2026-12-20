@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<aside th:fragment="sidebar" class="admin-sidebar" id="adminSidebar">
+    <a th:href="@{/}" class="admin-brand">
+        <span class="brand-icon">A</span>
+        <span>
+            <strong>AURELIA</strong>
+            <small>REAL ESTATE</small>
+        </span>
+    </a>
+    <div class="sidebar-section" sec:authorize="hasRole('ADMIN')">TỔNG QUAN</div>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/administrator/dashboard}" th:classappend="${activeMenu == 'dashboard'} ? ' active'"><span>▦</span> Dashboard</a>
+    <div class="sidebar-section">QUẢN LÝ</div>
+    <a th:href="@{/administrator/realEstates}" th:classappend="${activeMenu == 'realEstate'} ? ' active'"><span>⌂</span> Bất động sản</a>
+    <a th:href="@{/administrator/customers}" th:classappend="${activeMenu == 'customer'} ? ' active'"><span>♙</span> Khách hàng</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/administrator/employees}" th:classappend="${activeMenu == 'employee'} ? ' active'"><span>♧</span> Nhân viên</a>
+    <a th:href="@{/administrator/customerNeeds}" th:classappend="${activeMenu == 'customerNeed'} ? ' active'"><span>⌕</span> Nhu cầu khách hàng</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/administrator/notifications}" th:classappend="${activeMenu == 'notification'} ? ' active'"><span>♧</span> Quản lý thông báo</a>
+    <a th:href="@{/notifications}"><span>✉</span> Thông báo</a>
+    <a th:href="@{/administrator/formDocuments}" th:classappend="${activeMenu == 'document'} ? ' active'"><span>▤</span> Hồ sơ biểu mẫu</a>
+    <div class="sidebar-section" sec:authorize="hasRole('ADMIN')">BÁO CÁO</div>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/administrator/statistical}" th:classappend="${activeMenu == 'statistical'} ? ' active'"><span>▥</span> Thống kê</a>
+    <div class="sidebar-bottom"><a th:href="@{/}">← Trang người dùng</a></div>
+</aside>
+</body>
+</html>

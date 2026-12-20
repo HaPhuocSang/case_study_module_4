@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thông tin hồ sơ | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='document', pageTitle='Thông tin hồ sơ'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">DOCUMENT MANAGEMENT</div>
+                    <h1 th:text="${!isEdit ?    'Thêm hồ sơ biểu mẫu' : 'Cập nhật hồ sơ biểu mẫu'}"></h1>
+                </div>
+                <a class="admin-btn admin-btn-outline" th:href="@{/administrator/formDocuments}">← Danh sách</a>
+            </div>
+            <form class="management-card" th:object="${formDocument}" th:action="${!isEdit ? '/administrator/formDocuments/create' : '/administrator/formDocuments/edit'}" method="post" enctype="multipart/form-data">
+                <input type="hidden" th:field="*{formDocumentCode}">
+                <div class="admin-notice error" th:if="${formError}" th:text="${formError}"></div>
+                <div class="management-form">
+                    <div class="full">
+                        <label for="title">Tên hồ sơ</label>
+                        <input id="title" th:field="*{title}" placeholder="Nhập tên hồ sơ biểu mẫu">
+                        <small class="error" th:errors="*{title}"></small>
+                    </div>
+
+                    <div class="full">
+                        <label for="description">Mô tả</label>
+                        <textarea id="description" rows="6" th:field="*{description}" placeholder="Mô tả nội dung hồ sơ..."></textarea><small class="error" th:errors="*{description}"></small>
+                    </div>
+                    <div class="full">
+                        <label>Tệp đính kèm</label>
+                        <div style="padding:20px;border:1px dashed #cbd2df;border-radius:10px">
+                            <input type="file" id="file" name="file">
+                            <p style="font-size:12px;color:#9299aa">Chọn tệp cần tải lên.</p>
+                            <p th:if="${formDocument.originalFileName != null}">Tệp hiện tại:<strong th:text="${formDocument.originalFileName}"></strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="management-footer">
+                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/formDocuments}">Hủy</a>
+                    <button class="admin-btn" type="submit">Lưu hồ sơ</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

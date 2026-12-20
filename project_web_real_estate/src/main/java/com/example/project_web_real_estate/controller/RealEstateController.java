@@ -51,13 +51,14 @@ public class RealEstateController {
     public String create(@Valid @ModelAttribute("realEstateDto") RealEstateDto realEstateDto, BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model) {
         if (!bindingResult.hasErrors()) {
             try {
-                realEstateService.createRealEstate(realEstateDto);
-                redirectAttributes.addFlashAttribute("message", "Thêm mới bất động sản thành công!");
-                return "redirect:/administrator/realEstates";
+                Long id = realEstateService.createRealEstate(realEstateDto);
+                redirectAttributes.addFlashAttribute("message", "Thêm mới bất động sản thành công! Hãy thêm hình ảnh bên dưới.");
+                return "redirect:/administrator/realEstates/" + id + "/detail";
             } catch (IllegalArgumentException e) {
                 bindingResult.reject("business", e.getMessage());
             }
         }
+
         addFormOptions(model);
         return "real_estate/form";
     }

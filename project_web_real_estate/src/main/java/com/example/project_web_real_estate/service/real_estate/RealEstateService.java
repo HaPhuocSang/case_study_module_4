@@ -56,13 +56,12 @@ public class RealEstateService implements IRealEstateService {
 
     @Override
     @Transactional
-    public void createRealEstate(RealEstateDto dto) {
+    public Long createRealEstate(RealEstateDto dto) {
         RealEstate realEstate = new RealEstate();
         copyFields(realEstate, dto);
-        realEstate.setStatus(statusRepository.findAll().stream()
-                .filter(status -> AVAILABLE.equals(status.getCode())).findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Thiếu danh mục trạng thái bất động sản!")));
-        realEstateRepository.save(realEstate);
+        realEstate.setStatus(statusRepository.findAll().stream().filter(status -> AVAILABLE.equals(status.getCode())).findFirst().orElseThrow(() -> new IllegalArgumentException("Thiếu danh mục trạng thái bất động sản!")));
+        RealEstate savedRealEstate = realEstateRepository.save(realEstate);
+        return savedRealEstate.getId();
     }
 
     @Override

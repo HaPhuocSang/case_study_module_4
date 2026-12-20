@@ -10,7 +10,7 @@ import java.util.List;
 public interface IRealEstateService {
     Page<RealEstateDto> search(String keyword, Long typeId, Long statusId, String city, String district, Integer page, Integer size);
     RealEstateDto findById(Long id);
-    void createRealEstate(RealEstateDto realEstateDto);
+    Long createRealEstate(RealEstateDto realEstateDto);
     void updateRealEstate(RealEstateDto realEstateDto);
     void deleteRealEstate(Long id);
 

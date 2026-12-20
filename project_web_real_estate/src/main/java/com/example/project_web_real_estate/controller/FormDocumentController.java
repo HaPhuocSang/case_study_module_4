@@ -33,13 +33,15 @@ public class FormDocumentController {
     @GetMapping("/create")
     public String showCreateForm(Model model) {
         model.addAttribute("formDocument", new FormDocumentDto());
-        return "formDocument/create";
+        model.addAttribute("isEdit", false);
+        return "formDocument/form";
     }
 
     @PostMapping("/create")
     public String create(@Valid @ModelAttribute("formDocument") FormDocumentDto formDocumentDto, BindingResult bindingResult, @RequestParam(value = "file", required = false) MultipartFile file, Authentication authentication, Model model, RedirectAttributes redirectAttributes) {
         if (bindingResult.hasErrors()) {
-            return "formDocument/create";
+            model.addAttribute("isEdit", false);
+            return "formDocument/form";
         }
         try {
             formDocumentService.create(formDocumentDto, file, authentication.getName());
@@ -50,7 +52,7 @@ public class FormDocumentController {
         } catch (Exception e) {
             model.addAttribute("formError", "Không lưu được tệp, vui lòng thử lại!");
         }
-        return "formDocument/create";
+        return "formDocument/form";
     }
 
     @GetMapping("/{formDocumentCode}/download")
@@ -75,7 +77,8 @@ public class FormDocumentController {
     @GetMapping("/{formDocumentCode}/edit")
     public String showEditForm(@PathVariable("formDocumentCode") String formDocumentCode, Model model, RedirectAttributes redirectAttributes) {
         model.addAttribute("formDocument", formDocumentService.findById(formDocumentCode));
-        return "formDocument/edit";
+        model.addAttribute("isEdit", true);
+        return "formDocument/form";
     }
 
     @PostMapping("/edit")
@@ -91,7 +94,8 @@ public class FormDocumentController {
                 model.addAttribute("formError", "Không lưu được tệp, vui lòng thử lại");
             }
         }
-        return "formDocument/edit";
+        model.addAttribute("isEdit", true);
+        return "formDocument/form";
     }
 
     @PostMapping("/delete")

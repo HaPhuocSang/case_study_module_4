@@ -40,9 +40,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "/403", "/error", "/css/**", "/js/**", "/images/**").permitAll()
-                        .requestMatchers("/administrator/employees/**", "/administrator/statistical/**", "/administrator/notifications/**").hasRole("ADMIN")
-                        .requestMatchers("/administrator/customers/**", "/administrator/customerTypeAssignments/**", "/administrator/realEstates/**", "/administrator/customerNeeds/**", "/administrator/formDocuments/**", "/administrator/transactions/**").hasAnyRole("ADMIN", "EMPLOYEE")
+                        .requestMatchers("/", "/uploads/real-estates/**", "/support/**", "/real-estates/*/detail", "/search", "/login", "/403", "/error", "/css/**", "/js/**", "/images/**","/bootstrap-5.3.8-dist/**").permitAll()
+                        .requestMatchers("/administrator/dashboard/**", "/administrator/employees/**", "/administrator/statistical/**", "/administrator/notifications/**").hasRole("ADMIN")
+                        .requestMatchers( "/administrator/customers/**", "/administrator/customerTypeAssignments/**", "/administrator/realEstates/**", "/administrator/customerNeeds/**", "/administrator/formDocuments/**", "/administrator/transactions/**").hasAnyRole("ADMIN", "EMPLOYEE")
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .usernameParameter("username")

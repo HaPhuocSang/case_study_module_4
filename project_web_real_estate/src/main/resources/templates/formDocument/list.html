@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hồ sơ biểu mẫu | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+    <link rel="stylesheet" th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='document', pageTitle='Hồ sơ biểu mẫu'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">DOCUMENT MANAGEMENT</div>
+                    <h1>Hồ sơ biểu mẫu</h1>
+                    <p>Quản lý và lưu trữ tài liệu nghiệp vụ.</p>
+                </div>
+                <a class="admin-btn" th:href="@{/administrator/formDocuments/create}">+ Thêm biểu mẫu</a>
+            </div>
+            <div class="admin-notice success" th:if="${message}" th:text="${message}"></div>
+            <div class="admin-notice error" th:if="${error}" th:text="${error}"></div>
+            <section class="management-card">
+                <div class="management-table-wrap">
+                    <table class="management-table">
+                        <thead>
+                        <tr>
+                            <th>Mã biểu mẫu</th>
+                            <th>Tên hồ sơ</th>
+                            <th>Mô tả</th>
+                            <th>Người tạo</th>
+                            <th>Tệp đính kèm</th>
+                            <th>Thao tác</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="d : ${formDocuments.content}">
+                            <td><strong th:text="${d.formDocumentCode}"></strong></td>
+                            <td th:text="${d.title}"></td>
+                            <td>
+                                <span th:text="${d.description}" style="white-space:normal;min-width:180px;display:block"></span>
+                            </td>
+                            <td th:text="${d.employeeName}"></td>
+                            <td th:text="${d.originalFileName}"></td>
+                            <td>
+                                <div class="management-actions">
+                                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/formDocuments/{code}/view(code=${d.formDocumentCode})}" target="_blank">Xem / In</a>
+                                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/formDocuments/{code}/download(code=${d.formDocumentCode})}">Tải xuống</a>
+                                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/formDocuments/{code}/edit(code=${d.formDocumentCode})}">Sửa</a>
+                                    <form th:action="@{/administrator/formDocuments/delete}" method="post">
+                                        <button type="button" class="admin-btn admin-btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" th:attr="data-id=${d.formDocumentCode}, data-name=${d.formDocumentCode}, data-url=@{/administrator/formDocuments/delete}, data-param='formDocumentCode'">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${formDocuments.isEmpty()}">
+                            <td colspan="6" style="text-align:center;padding:30px">Chưa có hồ sơ biểu mẫu.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="management-footer" th:if="${formDocuments.totalPages > 1}">
+                    <a class="admin-btn admin-btn-outline" th:if="${formDocuments.hasPrevious()}" th:href="@{/administrator/formDocuments(page=${formDocuments.number - 1})}">← Trước</a>
+                    <span th:text="${'Trang ' + (formDocuments.number + 1) +  ' / ' + formDocuments.totalPages}"></span>
+                    <a class="admin-btn admin-btn-outline" th:if="${formDocuments.hasNext()}" th:href="@{/administrator/formDocuments(page=${formDocuments.number + 1})}">Sau →</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/admin-layout :: deleteModal}"></div>
+<script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.js}"></script>
+<script th:src="@{/js/delete-modal.js}"></script>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

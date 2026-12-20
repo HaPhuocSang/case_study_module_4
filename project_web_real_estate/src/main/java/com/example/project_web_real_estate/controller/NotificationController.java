@@ -33,14 +33,14 @@ public class NotificationController {
     public String createNotification(Model model) {
         model.addAttribute("notificationType", notificationTypeService.findAll());
         model.addAttribute("notification", new NotificationDto());
-        return "notification/create";
+        return "notification/form";
     }
 
     @PostMapping("/create")
     public String createNotification(@Valid @ModelAttribute("notification")NotificationDto notificationDto, BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model, Authentication authentication) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("notificationType", notificationTypeService.findAll());
-            return "notification/create";
+            return "notification/form";
         }
         String username = authentication.getName();
         notificationService.createNotification(notificationDto, username);
@@ -52,14 +52,14 @@ public class NotificationController {
     public String editNotification(@PathVariable("id") Long id, Model model) {
         model.addAttribute("notificationType", notificationTypeService.findAll());
         model.addAttribute("notification", notificationService.findNotification(id));
-        return "notification/edit";
+        return "notification/form";
     }
 
     @PostMapping("/edit")
     public String editNotification(@Valid @ModelAttribute("notification")NotificationDto notificationDto, BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model, Authentication authentication) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("notificationType", notificationTypeService.findAll());
-            return "notification/edit";
+            return "notification/form";
         }
         String username = authentication.getName();
         notificationService.updateNotification(notificationDto, username);
@@ -73,5 +73,11 @@ public class NotificationController {
         notificationService.deleteNotification(id, username);
         redirectAttributes.addFlashAttribute("message", "Xóa thông báo thành công!");
         return "redirect:/administrator/notifications";
+    }
+
+    @GetMapping("/{id}/detail")
+    public String detailNotification(@PathVariable Long id, Model model) {
+        model.addAttribute("notification", notificationService.findNotification(id));
+        return "notification/detail";
     }
 }
