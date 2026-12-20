@@ -30,6 +30,13 @@ public class FormDocumentController {
         return "formDocument/list";
     }
 
+    @GetMapping("/search")
+    public String index(@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "") String keyword, Model model) {
+        model.addAttribute("formDocuments", formDocumentService.search(keyword.trim(), page, 10));
+        model.addAttribute("keyword", keyword);
+        return "formDocument/list";
+    }
+
     @GetMapping("/create")
     public String showCreateForm(Model model) {
         model.addAttribute("formDocument", new FormDocumentDto());

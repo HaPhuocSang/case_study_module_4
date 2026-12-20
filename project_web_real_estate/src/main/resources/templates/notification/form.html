@@ -35,7 +35,7 @@
                         <label for="notificationTypeId">Loại thông báo</label>
                         <select id="notificationTypeId" th:field="*{notificationTypeId}">
                             <option value="">Chọn loại thông báo</option>
-                            <option th:each="t : ${notificationType}" th:value="${t.id}" th:text="${t.name}"></option>
+                            <option th:each="t : ${notificationType}" th:value="${t.id}" th:text="${t.notificationTypeName}"></option>
                         </select>
                         <small class="error" th:errors="*{notificationTypeId}"></small>
                     </div>

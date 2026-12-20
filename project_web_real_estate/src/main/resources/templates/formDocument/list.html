@@ -25,6 +25,18 @@
             <div class="admin-notice success" th:if="${message}" th:text="${message}"></div>
             <div class="admin-notice error" th:if="${error}" th:text="${error}"></div>
             <section class="management-card">
+                <form class="management-filters" th:action="@{/administrator/formDocuments/search}" method="get">
+                    <div>
+                        <label for="keyword">Tìm kiếm</label>
+                        <input id="keyword" name="keyword" th:value="${keyword}" placeholder="Nhập mã, tên hồ sơ, mô tả, người tạo...">
+                    </div>
+                    <div class="management-actions">
+                        <button class="admin-btn" type="submit">Tìm kiếm</button>
+                        <a class="admin-btn admin-btn-outline" th:href="@{/administrator/formDocuments}">Đặt lại</a>
+                    </div>
+                </form>
+            </section>
+            <section class="management-card">
                 <div class="management-table-wrap">
                     <table class="management-table">
                         <thead>
@@ -64,9 +76,9 @@
                     </table>
                 </div>
                 <div class="management-footer" th:if="${formDocuments.totalPages > 1}">
-                    <a class="admin-btn admin-btn-outline" th:if="${formDocuments.hasPrevious()}" th:href="@{/administrator/formDocuments(page=${formDocuments.number - 1})}">← Trước</a>
-                    <span th:text="${'Trang ' + (formDocuments.number + 1) +  ' / ' + formDocuments.totalPages}"></span>
-                    <a class="admin-btn admin-btn-outline" th:if="${formDocuments.hasNext()}" th:href="@{/administrator/formDocuments(page=${formDocuments.number + 1})}">Sau →</a>
+                    <a class="admin-btn admin-btn-outline" th:if="${formDocuments.hasPrevious()}" th:href="@{/administrator/formDocuments(page=${formDocuments.number - 1}, keyword=${keyword})}">← Trước</a>
+                    <span th:text="${'Trang ' + (formDocuments.number + 1) + ' / ' + formDocuments.totalPages}"></span>
+                    <a class="admin-btn admin-btn-outline" th:if="${formDocuments.hasNext()}" th:href="@{/administrator/formDocuments(page=${formDocuments.number + 1}, keyword=${keyword})}">Sau →</a>
                 </div>
             </section>
         </main>
