@@ -20,7 +20,7 @@ public class GlobalExceptionHandler {
     public String handleLibraryError(RuntimeException ex, Model model) {
         log.warn("Lỗi nghiệp vụ: {}", ex.getMessage());
         model.addAttribute("errorMessage", ex.getMessage());
-        return "error";
+        return "404";
     }
 
     @ExceptionHandler({NoResourceFoundException.class, NoHandlerFoundException.class})
