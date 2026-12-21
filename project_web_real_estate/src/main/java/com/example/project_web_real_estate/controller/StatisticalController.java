@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.time.LocalDate;
 import java.util.stream.IntStream;
 
 @Controller
@@ -20,10 +21,17 @@ public class StatisticalController {
 
     @GetMapping
     public String statistical(@RequestParam(required = false) Integer year, @RequestParam(required = false) Integer month, Model model) {
+        int currentYear = LocalDate.now().getYear();
+        if (year == null) {
+            year = currentYear;
+        }
         try {
             model.addAttribute("statistical", statisticalService.getStatistical(year, month));
             model.addAttribute("years", statisticalService.getYearOptions());
             model.addAttribute("months", IntStream.rangeClosed(1, 12).boxed().toList());
+            model.addAttribute("selectedYear", year);
+            model.addAttribute("selectedMonth", month);
+            model.addAttribute("currentYear", currentYear);
         }catch (IllegalArgumentException e){
             model.addAttribute("error", e.getMessage());
         }

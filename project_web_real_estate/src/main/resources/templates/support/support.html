@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trung tâm hỗ trợ | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <div class="eyebrow">AURELIA CARE</div>
+            <h1>Trung tâm hỗ trợ</h1>
+            <p class="muted">Chọn chủ đề bạn cần tìm hiểu.</p>
+        </div>
+    </div>
+    <div class="property-grid">
+        <a class="content-card" th:href="@{/support/account/detail}">
+            <div class="eyebrow">01 · Tài khoản</div>
+            <h2 class="property-title">Quản lý tài khoản</h2>
+            <p class="muted">Thông tin đăng nhập và hồ sơ cá nhân.</p>
+        </a>
+        <a class="content-card" th:href="@{/support/change-password/detail}">
+            <div class="eyebrow">02 · Bảo mật</div>
+            <h2 class="property-title">Đổi mật khẩu</h2>
+            <p class="muted">Cập nhật mật khẩu để bảo vệ tài khoản.</p>
+        </a>
+        <a class="content-card" th:href="@{/support/contract/detail}">
+            <div class="eyebrow">03 · Hồ sơ</div>
+            <h2 class="property-title">Hợp đồng</h2>
+            <p class="muted">Thông tin và hồ sơ liên quan đến giao dịch.</p>
+        </a>
+        <a class="content-card" th:href="@{/support/transaction/detail}">
+            <div class="eyebrow">04 · Giao dịch</div>
+            <h2 class="property-title">Giao dịch</h2>
+            <p class="muted">Theo dõi thông tin giao dịch.</p>
+        </a>
+    </div>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

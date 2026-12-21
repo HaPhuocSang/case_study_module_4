@@ -52,20 +52,22 @@ public class EmployeeController {
 
     @GetMapping("/create")
     public String createEmployee(Model model) {
+        model.addAttribute("isEdit", false);
         model.addAttribute("employeeDto", new EmployeeDto());
         model.addAttribute("employeeStatuses", employeeStatusService.findAll());
         model.addAttribute("positions", positionService.findAll());
         model.addAttribute("genders", genderService.findAll());
-        return "employee/create";
+        return "employee/form";
     }
 
     @PostMapping("/create")
     public String create(@Valid @ModelAttribute("employeeDto") EmployeeDto employeeDto, BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model) {
         if (bindingResult.hasErrors()) {
+            model.addAttribute("isEdit", false);
             model.addAttribute("employeeStatuses", employeeStatusService.findAll());
             model.addAttribute("positions", positionService.findAll());
             model.addAttribute("genders", genderService.findAll());
-            return "employee/create";
+            return "employee/form";
         }
         employeeService.createEmployee(employeeDto);
         redirectAttributes.addFlashAttribute("message", "Thêm mới nhân viên thành công!");
@@ -74,11 +76,12 @@ public class EmployeeController {
 
     @GetMapping("/{id}/update")
     public String showUpdateForm(@PathVariable("id") String id, Model model) {
+        model.addAttribute("isEdit", true);
         model.addAttribute("employeeDto", employeeService.findById(id));
         model.addAttribute("employeeStatuses", employeeStatusService.findAll());
         model.addAttribute("positions", positionService.findAll());
         model.addAttribute("genders", genderService.findAll());
-        return "employee/update";
+        return "employee/form";
     }
 
     @GetMapping("/{id}/detail")
@@ -90,10 +93,11 @@ public class EmployeeController {
     @PostMapping("/update")
     public String update(@Valid @ModelAttribute("employeeDto") EmployeeDto employeeDto, BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model) {
         if (bindingResult.hasErrors()) {
+            model.addAttribute("isEdit", true);
             model.addAttribute("employeeStatuses", employeeStatusService.findAll());
             model.addAttribute("positions", positionService.findAll());
             model.addAttribute("genders", genderService.findAll());
-            return "employee/update";
+            return "employee/form";
         }
         employeeService.updateEmployee(employeeDto);
         redirectAttributes.addFlashAttribute("message", "Cập nhật nhân viên thành công!");

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chi tiết nhân viên | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='employee', pageTitle='Chi tiết nhân viên'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">EMPLOYEE PROFILE</div>
+                    <h1 th:text="${employeeDto.fullName}"></h1>
+                    <p th:text="${employeeDto.employeeCode}"></p>
+                </div>
+                <a class="admin-btn admin-btn-outline" th:href="@{/administrator/employees}">← Danh sách</a>
+            </div>
+            <section class="management-card">
+                <div class="management-details">
+                    <div><small>Mã nhân viên</small><strong th:text="${employeeDto.employeeCode}"></strong></div>
+                    <div><small>Họ tên</small><strong th:text="${employeeDto.fullName}"></strong></div>
+                    <div><small>Tên tài khoản</small><strong th:text="${employeeDto.username}"></strong></div>
+                    <div><small>Ngày sinh</small><strong th:text="${employeeDto.birthday}"></strong></div>
+                    <div><small>Giới tính</small><strong th:text="${employeeDto.genderName}"></strong></div>
+                    <div><small>Email</small><strong th:text="${employeeDto.email}"></strong></div>
+                    <div><small>Điện thoại</small><strong th:text="${employeeDto.phone}"></strong></div>
+                    <div><small>Vị trí</small><strong th:text="${employeeDto.positionName}"></strong></div>
+                    <div><small>Trạng thái</small><strong th:text="${employeeDto.employeeStatusName}"></strong></div>
+                    <div><small>Địa chỉ</small><strong th:text="${employeeDto.address}"></strong></div>
+                </div>
+                <div class="management-footer">
+                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/employees}">Quay lại</a>
+                    <a class="admin-btn" th:href="@{/administrator/employees/{id}/update(id=${employeeDto.employeeCode})}">Chỉnh sửa</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

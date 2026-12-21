@@ -2,24 +2,47 @@
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang chủ (tạm)</title>
-    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AURELIA | Bất động sản tinh tuyển</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
-<main>
-    <h1>Trang chủ (bản tạm để kiểm thử)</h1>
-    <div class="panel">
-        <ul class="links">
-            <li><a th:href="@{/profile}">Thông tin cá nhân</a></li>
-            <li><a th:href="@{/profile/edit}">Sửa thông tin cá nhân</a></li>
-            <li><a th:href="@{/profile/change-password}">Đổi mật khẩu</a></li>
-            <li><a th:href="@{/administrator/employees}">Quản lý nhân viên (chỉ Admin, Nhân viên sẽ ra 403)</a></li>
-        </ul>
-        <form class="actions" th:action="@{/logout}" method="post">
-            <button type="submit" class="secondary">Đăng xuất</button>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="hero">
+    <div class="hero-inner">
+        <div class="eyebrow">Không gian sống · Giá trị bền vững</div>
+        <h1>Tìm nơi xứng đáng<br>để gọi là nhà.</h1>
+        <p>Khám phá những bất động sản được tuyển chọn kỹ lưỡng, nơi chất lượng sống và giá trị đầu tư cùng song
+            hành.</p>
+        <form class="hero-search" th:action="@{/search}" method="get"><input type="search" name="keyword" placeholder="Bạn đang tìm kiếm điều gì?" aria-label="Từ khóa">
+            <select name="typeId">
+            <option value="">Tất cả loại bất động sản</option>
+            <option th:each="t : ${types}" th:value="${t.id}" th:text="${t.name}"></option>
+        </select>
+            <button class="btn btn-gold" type="submit">Khám phá ngay ↗</button>
         </form>
     </div>
-</main>
+</section>
+<section class="section">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">Danh mục tuyển chọn</div>
+            <h2 class="section-title">Bất động sản nổi bật</h2>
+            <p>Những lựa chọn đáng chú ý dành cho bạn.</p></div>
+        <a class="btn btn-outline" th:href="@{/search}">Xem tất cả ↗</a></div>
+    <div class="property-grid">
+        <article class="property-card" th:each="r : ${realEstatePage.content}"><a th:href="@{/real-estates/{id}/detail(id=${r.id})}"><img class="property-image" th:src="${primaryImages[r.id] != null ? primaryImages[r.id] : 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80'}" alt="Ảnh bất động sản">
+            <div class="property-body"><span class="property-type" th:text="${r.typeName}">Loại bất động sản</span>
+                <h3 class="property-title" th:text="${r.title}">Tiêu đề bất động sản</h3>
+                <div class="property-location" th:text="${r.district + ', ' + r.city}">Khu vực</div>
+                <div class="property-meta"><span th:text="${r.area + ' m²'}">Diện tích</span><span th:text="${r.statusName}">Trạng thái</span></div>
+                <div class="property-price" th:text="${#numbers.formatDecimal(r.totalPrice,1,'POINT',0,'COMMA') + ' ₫'}">Giá</div>
+            </div>
+        </a></article>
+        <div class="panel" th:if="${realEstatePage.isEmpty()}">Hiện chưa có bất động sản phù hợp.</div>
+    </div>
+</section>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/js/app.js}"></script>
 </body>
 </html>

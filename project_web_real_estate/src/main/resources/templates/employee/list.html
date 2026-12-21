@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý nhân viên | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+    <link rel="stylesheet" th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='employee', pageTitle='Nhân viên'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">EMPLOYEE MANAGEMENT</div>
+                    <h1>Quản lý nhân viên</h1>
+                    <p>Quản lý nhân sự và thông tin tài khoản nhân viên.</p>
+                </div>
+                <a class="admin-btn" th:href="@{/administrator/employees/create}">+ Thêm nhân viên</a>
+            </div>
+            <div class="admin-notice success" th:if="${message}" th:text="${message}"></div>
+            <section class="management-card">
+                <form class="management-filters" th:action="@{/administrator/employees/search}" method="get">
+                    <div>
+                        <label for="employeeCode">Mã nhân viên</label>
+                        <input id="employeeCode" name="employeeCode" th:value="${employeeCode}">
+                    </div>
+                    <div>
+                        <label for="fullName">Họ tên</label>
+                        <input id="fullName" name="fullName" th:value="${fullName}">
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input id="email" name="email" th:value="${email}">
+                    </div>
+                    <div>
+                        <label for="positionId">Vị trí</label>
+                        <select id="positionId" name="positionId">
+                            <option value="">Tất cả</option>
+                            <option th:each="p : ${positions}" th:value="${p.id}" th:text="${p.positionName}" th:selected="${p.id == positionId}"></option>
+                        </select>
+                    </div>
+                    <div class="management-actions">
+                        <button class="admin-btn" type="submit">Tìm kiếm</button>
+                        <a class="admin-btn admin-btn-outline" th:href="@{/administrator/employees}">Đặt lại</a>
+                    </div>
+                </form>
+            </section>
+            <section class="management-card">
+                <div class="management-table-wrap">
+                    <table class="management-table">
+                        <thead>
+                        <tr>
+                            <th>Mã nhân viên</th>
+                            <th>Họ tên</th>
+                            <th>Email</th>
+                            <th>Điện thoại</th>
+                            <th>Vị trí</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="e : ${employeeDtoPage.content}">
+                            <td><strong th:text="${e.employeeCode}"></strong></td>
+                            <td th:text="${e.fullName}"></td>
+                            <td th:text="${e.email}"></td>
+                            <td th:text="${e.phone}"></td>
+                            <td th:text="${e.positionName}"></td>
+                            <td><span class="admin-badge" th:text="${e.employeeStatusName}"></span></td>
+                            <td>
+                                <div class="management-actions">
+                                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/employees/{id}/detail(id=${e.employeeCode})}">Chi tiết</a>
+                                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/employees/{id}/update(id=${e.employeeCode})}">Sửa</a>
+                                    <form th:action="@{/administrator/employees/delete}" method="post">
+                                        <button type="button" class="admin-btn admin-btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" th:attr="data-id=${e.employeeCode}, data-name=${e.fullName},  data-url=@{/administrator/employees/delete}">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${employeeDtoPage.isEmpty()}">
+                            <td colspan="7" style="text-align:center;padding:30px">
+                                Không có nhân viên.
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="management-footer" th:if="${employeeDtoPage.totalPages > 1}">
+                    <a class="admin-btn admin-btn-outline" th:if="${employeeDtoPage.hasPrevious()}" th:href="@{/administrator/employees/search(page=${page - 1},  employeeCode=${employeeCode},fullName=${fullName},   email=${email},positionId=${positionId})}">← Trước</a>
+                    <span th:text="${'Trang ' + (page + 1) +    ' / ' + employeeDtoPage.totalPages}"></span>
+                    <a class="admin-btn admin-btn-outline" th:if="${employeeDtoPage.hasNext()}" th:href="@{/administrator/employees/search(page=${page + 1}, employeeCode=${employeeCode},fullName=${fullName},     email=${email},positionId=${positionId})}">Sau →</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/admin-layout :: deleteModal}"></div>
+<script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.js}"></script>
+<script th:src="@{/js/delete-modal.js}"></script>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>
