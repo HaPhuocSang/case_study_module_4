@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý giao dịch</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+    <link rel="stylesheet" th:href="@{/css/b-common.css}">
+</head>
+<body>
+<main class="wide">
+    <div class="top-bar">
+        <h1>Quản lý giao dịch</h1>
+        <div class="actions">
+            <a class="button" th:href="@{/administrator/transactions/create}">Tạo giao dịch</a>
+            <a class="button secondary" th:href="@{/}">Trang chủ</a>
+        </div>
+    </div>
+
+    <p class="notice ok" th:if="${message != null}" th:text="${message}"></p>
+    <p class="notice bad" th:if="${error != null}" th:text="${error}"></p>
+
+    <form class="filters panel" th:action="@{/administrator/transactions}" method="get">
+        <div class="field">
+            <label for="keyword">Từ khóa</label>
+            <input type="text" id="keyword" name="keyword" th:value="${keyword}" placeholder="Mã, bên mua, bên bán, bất động sản">
+        </div>
+        <div class="field">
+            <label for="statusId">Trạng thái</label>
+            <select id="statusId" name="statusId">
+                <option value="">Tất cả</option>
+                <option th:each="s : ${statuses}" th:value="${s.id}" th:text="${s.name}" th:selected="${s.id == statusId}"></option>
+            </select>
+        </div>
+        <div class="actions">
+            <button type="submit">Tìm kiếm</button>
+            <a class="button secondary" th:href="@{/administrator/transactions}">Xóa lọc</a>
+        </div>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Bất động sản</th>
+            <th>Bên mua</th>
+            <th>Bên bán</th>
+            <th>Giá trị</th>
+            <th>Hoa hồng</th>
+            <th>Trạng thái</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${transactionDtoPage.content}">
+            <td th:text="${t.code}"></td>
+            <td th:text="${t.realEstateTitle}"></td>
+            <td th:text="${t.buyerName}"></td>
+            <td th:text="${t.sellerName}"></td>
+            <td th:text="${#numbers.formatDecimal(t.dealValue, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></td>
+            <td th:text="${#numbers.formatDecimal(t.commission, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></td>
+            <td><span class="badge" th:text="${t.statusName}"></span></td>
+            <td class="row-actions">
+                <a class="button secondary small" th:href="@{/administrator/transactions/{id}/detail(id=${t.id})}">Chi tiết</a>
+            </td>
+        </tr>
+        <tr th:if="${transactionDtoPage.empty}">
+            <td colspan="8" class="empty">Không có giao dịch phù hợp.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pager" th:if="${transactionDtoPage.totalPages > 1}">
+        <a class="button secondary small" th:if="${transactionDtoPage.hasPrevious()}"
+           th:href="@{/administrator/transactions(page=${page - 1}, keyword=${keyword}, statusId=${statusId})}">‹ Trước</a>
+        <span th:text="${'Trang ' + (page + 1) + ' / ' + transactionDtoPage.totalPages}"></span>
+        <a class="button secondary small" th:if="${transactionDtoPage.hasNext()}"
+           th:href="@{/administrator/transactions(page=${page + 1}, keyword=${keyword}, statusId=${statusId})}">Sau ›</a>
+    </div>
+</main>
+</body>
+</html>
