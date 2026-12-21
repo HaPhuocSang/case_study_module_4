@@ -16,7 +16,7 @@ public interface INotificationRepository extends JpaRepository<Notification,Long
     @Query("SELECT n FROM Notification n WHERE n.isDeleted = false")
     Page<Notification> findAllNotDeleted(Pageable pageable);
     @Query("SELECT n FROM Notification n WHERE n.isDeleted = false AND n.notificationDate <= :now")
-    Page<Notification> findAllPublished(Pageable pageable);
+    Page<Notification> findAllPublished(@Param("now") LocalDateTime now, Pageable pageable);
     @Query("SELECT n FROM Notification n WHERE n.id = :id AND n.isDeleted = false")
     Notification findNotDeletedById(@Param("id") Long id);
     @Query("SELECT n FROM Notification n WHERE n.id = :id AND n.isDeleted = false AND n.notificationDate <= :now")

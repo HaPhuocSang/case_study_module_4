@@ -9,7 +9,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({IllegalStateException.class, IllegalArgumentException.class})
     public String handleLibraryError(RuntimeException ex, Model model) {
         model.addAttribute("errorMessage", ex.getMessage());
-        return "error";
+        return "404";
     }
     @ExceptionHandler({Exception.class})
     public String handleException(Exception ex, Model model) {

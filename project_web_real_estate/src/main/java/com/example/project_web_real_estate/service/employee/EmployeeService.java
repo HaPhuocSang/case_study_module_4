@@ -36,13 +36,13 @@ public class EmployeeService implements IEmployeeService{
 
     @Override
     public Page<EmployeeDto> findAll(Integer page, Integer size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by("updatedAt").descending());
+        Pageable pageable = PageRequest.of(Math.max(page, 0), size, Sort.by("updatedAt").descending());
         return employeeRepository.findAllEmployeesNotDeleted(pageable).map(employeeToEmployeeDtoConverter::convert);
     }
 
     @Override
     public Page<EmployeeDto> search(String employeeCode, String fullName, String email, Long positionId, Integer page, Integer size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by("updatedAt").descending());
+        Pageable pageable = PageRequest.of(Math.max(page, 0), size, Sort.by("updatedAt").descending());
         return employeeRepository.searchEmployees(employeeCode, fullName, email, positionId, pageable).map(employeeToEmployeeDtoConverter::convert);
     }
 
