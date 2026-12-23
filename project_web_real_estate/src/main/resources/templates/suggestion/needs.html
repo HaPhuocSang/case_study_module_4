@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gợi ý giao dịch | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='realEstate', pageTitle='Gợi ý giao dịch'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">SUGGESTION</div>
+                    <h1 th:text="'Người mua phù hợp với ' + ${realEstateDto.title}"></h1>
+                </div>
+                <a class="admin-btn admin-btn-outline" th:href="@{/administrator/realEstates/{id}/detail(id=${realEstateDto.id})}">← Quay lại</a>
+            </div>
+            <section class="management-card">
+                <div class="management-table-wrap">
+                    <table class="management-table">
+                        <thead>
+                        <tr><th>Khách hàng</th><th>Diện tích cần</th><th>Ngân sách</th><th>Thao tác</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="n : ${needs}">
+                            <td><a th:href="@{/administrator/customerNeeds/{id}/detail(id=${n.id})}" th:text="${n.customerName + ' - ' + n.customerPhone}"></a></td>
+                            <td th:text="${n.minArea + ' - ' + n.maxArea + ' m²'}"></td>
+                            <td th:text="${#numbers.formatDecimal(n.budget, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></td>
+                            <td><a class="admin-btn" th:href="@{/administrator/transactions/create(realEstateId=${realEstateDto.id}, buyerId=${n.customerId}, needId=${n.id})}">Tạo giao dịch</a></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(needs)}">
+                            <td colspan="4" style="text-align:center;padding:30px">Chưa có nhu cầu phù hợp.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

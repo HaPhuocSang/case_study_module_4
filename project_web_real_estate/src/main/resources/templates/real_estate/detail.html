@@ -23,6 +23,7 @@
                 </div>
                 <div class="management-actions">
                     <a class="admin-btn admin-btn-outline" th:href="@{/administrator/realEstates}">← Danh sách</a>
+                    <a class="admin-btn" th:if="${realEstateDto.statusCode == 'AVAILABLE'}" th:href="@{/administrator/realEstates/{id}/suggestions(id=${realEstateDto.id})}">Gợi ý người mua</a>
                     <a class="admin-btn" th:if="${realEstateDto.statusCode != 'SOLD'}" th:href="@{/administrator/realEstates/{id}/update(id=${realEstateDto.id})}">Chỉnh sửa</a>
                 </div>
             </div>

@@ -16,4 +16,5 @@ public interface ICustomerNeedService {
 
     List<CustomerDto> findBuyers();
     List<OptionDto> findStatuses();
+    List<CustomerNeedDto> findByCustomer(Long customerId);
 }

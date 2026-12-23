@@ -108,9 +108,9 @@
                 <div class="management-footer" th:if="${realEstateDtoPage.totalPages > 1}" th:with="previousPage=${realEstateDtoPage.number - 1}, nextPage=${realEstateDtoPage.number + 1}, currentPage=${realEstateDtoPage.number + 1}">
                     <a class="admin-btn admin-btn-outline"
                        th:if="${realEstateDtoPage.hasPrevious()}"
-                       th:href="@{/administrator/realEstates(page=${previousPage}, keyword=${keyword},  typeId=${typeId}, statusId=${statusId}, city=${city})}">← Trước</a>
+                       th:href="@{/administrator/realEstates(page=${previousPage}, keyword=${keyword},  typeId=${typeId}, statusId=${statusId}, city=${city}, district=${district})}">← Trước</a>
                     <span th:text="${'Trang ' + currentPage + ' / ' + realEstateDtoPage.totalPages}"></span>
-                    <a class="admin-btn admin-btn-outline" th:if="${realEstateDtoPage.hasNext()}" th:href="@{/administrator/realEstates(page=${nextPage}, keyword=${keyword}, typeId=${typeId}, statusId=${statusId}, city=${city})}">Sau →</a>
+                    <a class="admin-btn admin-btn-outline" th:if="${realEstateDtoPage.hasNext()}" th:href="@{/administrator/realEstates(page=${nextPage}, keyword=${keyword}, typeId=${typeId}, statusId=${statusId}, city=${city}, district=${district})}">Sau →</a>
                 </div>
             </section>
         </main>

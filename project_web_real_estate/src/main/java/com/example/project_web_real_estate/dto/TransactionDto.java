@@ -38,6 +38,9 @@ public class TransactionDto {
     @DecimalMin(value = "0", message = "Hoa hồng không được âm!")
     @Digits(integer = 16, fraction = 2, message = "Hoa hồng không hợp lệ!")
     private BigDecimal commission;
+    @Size(max = 2000, message = "Ghi chú tối đa 2000 ký tự!")
+    private String note;
+    private Long needId;
     private Long statusId;
     private String statusCode;
     private String statusName;

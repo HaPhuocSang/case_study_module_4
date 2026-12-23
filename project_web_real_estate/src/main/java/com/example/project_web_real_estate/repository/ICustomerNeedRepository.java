@@ -1,5 +1,7 @@
 package com.example.project_web_real_estate.repository;
 
+import org.springframework.data.jpa.repository.Lock;
+import jakarta.persistence.LockModeType;
 import com.example.project_web_real_estate.entity.CustomerNeed;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,6 +23,15 @@ public interface ICustomerNeedRepository extends JpaRepository<CustomerNeed, Lon
     List<CustomerNeed> findByCustomerIdAndIsDeletedFalseOrderByIdDesc(Long customerId);
 
     long countByCustomerIdAndIsDeletedFalse(Long customerId);
+
+    /** Nhu cầu đang mở, chưa xóa và không có giao dịch đang xử lý. */
+    @Query("SELECT n FROM CustomerNeed n WHERE n.isDeleted = false AND n.status.code = 'OPEN' AND n.customer.isDeleted = false "
+            + "AND NOT EXISTS (SELECT t.id FROM Transaction t WHERE t.need.id = n.id AND t.status.code = 'PROCESSING')")
+    List<CustomerNeed> findOpenNeeds();
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT n FROM CustomerNeed n WHERE n.id = :id")
+    Optional<CustomerNeed> lockNeed(@Param("id") Long id);
 
     /** Tìm kiếm/lọc nhu cầu chưa xóa theo khách hàng (tên hoặc số điện thoại), loại, trạng thái và khu vực. */
     @Query("SELECT n FROM CustomerNeed n WHERE n.isDeleted = false "

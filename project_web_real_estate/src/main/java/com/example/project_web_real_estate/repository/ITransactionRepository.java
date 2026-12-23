@@ -22,6 +22,15 @@ public interface ITransactionRepository extends JpaRepository<Transaction, Long>
 
     boolean existsByRealEstateIdAndStatusCode(Long realEstateId, String statusCode);
 
+    boolean existsByNeedIdAndStatusCode(Long needId, String statusCode);
+
+    boolean existsByBuyerIdAndStatusCode(Long buyerId, String statusCode);
+
+    /** Khóa dòng giao dịch để hai người không cùng đổi trạng thái một lúc. */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT t FROM Transaction t WHERE t.id = :id")
+    Optional<Transaction> lockTransaction(@Param("id") Long id);
+
     @Query("SELECT t FROM Transaction t WHERE "
             + "(:keyword IS NULL OR :keyword = '' OR LOWER(t.code) LIKE LOWER(CONCAT('%', :keyword, '%')) "
             + "  OR LOWER(t.buyer.fullName) LIKE LOWER(CONCAT('%', :keyword, '%')) "

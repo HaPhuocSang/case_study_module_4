@@ -35,10 +35,11 @@ public class TransactionController {
     }
 
     @GetMapping("/create")
-    public String createTransaction(@RequestParam(required = false) Long realEstateId, @RequestParam(required = false) Long buyerId, Model model) {
+    public String createTransaction(@RequestParam(required = false) Long realEstateId, @RequestParam(required = false) Long buyerId, @RequestParam(required = false) Long needId, Model model) {
         TransactionDto transactionDto = new TransactionDto();
         transactionDto.setRealEstateId(realEstateId);
         transactionDto.setBuyerId(buyerId);
+        transactionDto.setNeedId(needId);
         transactionDto.setCommission(BigDecimal.ZERO);
         if (realEstateId != null) {
             try {
@@ -71,6 +72,61 @@ public class TransactionController {
     public String showDetail(@PathVariable("id") Long id, Model model) {
         model.addAttribute("transactionDto", transactionService.findById(id));
         return "transaction/detail";
+    }
+
+    @GetMapping("/{id}/update")
+    public String showUpdate(@PathVariable("id") Long id, Model model, RedirectAttributes redirectAttributes) {
+        TransactionDto transactionDto = transactionService.findById(id);
+        if (!"PROCESSING".equals(transactionDto.getStatusCode())) {
+            redirectAttributes.addFlashAttribute("error", "Giao dịch đã kết thúc, không được sửa!");
+            return "redirect:/administrator/transactions/" + id + "/detail";
+        }
+        model.addAttribute("transactionDto", transactionDto);
+        addUpdateOptions(id, model);
+        return "transaction/form";
+    }
+
+    @PostMapping("/{id}/update")
+    public String update(@PathVariable("id") Long id, @Valid @ModelAttribute("transactionDto") TransactionDto transactionDto, BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model) {
+        transactionDto.setId(id);
+        if (!bindingResult.hasErrors()) {
+            try {
+                transactionService.updateTransaction(transactionDto);
+                redirectAttributes.addFlashAttribute("message", "Cập nhật giao dịch thành công!");
+                return "redirect:/administrator/transactions/" + id + "/detail";
+            } catch (IllegalArgumentException e) {
+                bindingResult.reject("business", e.getMessage());
+            }
+        }
+        addUpdateOptions(id, model);
+        return "transaction/form";
+    }
+
+    @PostMapping("/{id}/success")
+    public String success(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
+        try {
+            transactionService.completeTransaction(id);
+            redirectAttributes.addFlashAttribute("message", "Giao dịch thành công, bất động sản đã chuyển sang Đã bán!");
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/administrator/transactions/" + id + "/detail";
+    }
+
+    @PostMapping("/{id}/fail")
+    public String fail(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
+        try {
+            transactionService.failTransaction(id);
+            redirectAttributes.addFlashAttribute("message", "Đã chuyển giao dịch sang Thất bại.");
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/administrator/transactions/" + id + "/detail";
+    }
+
+    private void addUpdateOptions(Long id, Model model) {
+        model.addAttribute("current", transactionService.findById(id));
+        model.addAttribute("buyers", transactionService.findBuyers());
     }
 
     private void addFormOptions(Model model) {

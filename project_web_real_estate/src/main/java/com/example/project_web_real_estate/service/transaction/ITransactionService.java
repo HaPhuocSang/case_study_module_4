@@ -14,6 +14,10 @@ public interface ITransactionService {
 
     Long createTransaction(TransactionDto transactionDto, String username);
 
+    void updateTransaction(TransactionDto transactionDto);
+    void completeTransaction(Long id);
+    void failTransaction(Long id);
+
     List<RealEstateDto> findTradableRealEstates();
     List<CustomerDto> findBuyers();
     List<OptionDto> findStatuses();

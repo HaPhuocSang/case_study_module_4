@@ -2,62 +2,74 @@
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tạo giao dịch</title>
-    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
-    <link rel="stylesheet" th:href="@{/css/b-common.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giao dịch | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
 </head>
-<body>
-<main>
-    <h1>Tạo giao dịch</h1>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='transaction', pageTitle='Giao dịch'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">TRANSACTION</div>
+                    <h1 th:text="${current != null} ? 'Sửa giao dịch ' + ${current.code} : 'Tạo giao dịch'"></h1>
+                </div>
+            </div>
+            <section class="management-card">
+                <form class="management-form" th:object="${transactionDto}" method="post" novalidate
+                      th:action="${current != null} ? @{/administrator/transactions/{id}/update(id=${current.id})} : @{/administrator/transactions/create}">
+                    <div class="admin-notice error" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
 
-    <form class="panel" th:object="${transactionDto}" method="post" novalidate th:action="@{/administrator/transactions/create}">
-        <div th:if="${#fields.hasGlobalErrors()}">
-            <p class="notice bad" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
-        </div>
-
-        <div class="field">
-            <label for="realEstateId">Bất động sản</label>
-            <select id="realEstateId" th:field="*{realEstateId}" th:classappend="${#fields.hasErrors('realEstateId')} ? 'invalid'">
-                <option value="">-- Chọn bất động sản --</option>
-                <option th:each="r : ${realEstates}" th:value="${r.id}"
-                        th:text="${r.title + ' - ' + r.district + ' (chủ sở hữu: ' + r.sellerName + ')'}"></option>
-            </select>
-            <small>Chỉ hiện bất động sản có thể giao dịch. Bên bán là chủ sở hữu, hệ thống tự lấy.</small>
-            <span class="error" th:if="${#fields.hasErrors('realEstateId')}" th:errors="*{realEstateId}"></span>
-        </div>
-
-        <div class="field">
-            <label for="buyerId">Bên mua</label>
-            <select id="buyerId" th:field="*{buyerId}" th:classappend="${#fields.hasErrors('buyerId')} ? 'invalid'">
-                <option value="">-- Chọn bên mua --</option>
-                <option th:each="b : ${buyers}" th:value="${b.id}" th:text="${b.fullName + ' - ' + b.phone}"></option>
-            </select>
-            <span class="error" th:if="${#fields.hasErrors('buyerId')}" th:errors="*{buyerId}"></span>
-        </div>
-
-        <div class="field">
-            <label for="dealValue">Giá trị giao dịch (₫)</label>
-            <input type="text" id="dealValue" th:field="*{dealValue}" inputmode="numeric"
-                   th:classappend="${#fields.hasErrors('dealValue')} ? 'invalid'">
-            <span class="error" th:if="${#fields.hasErrors('dealValue')}" th:errors="*{dealValue}"></span>
-        </div>
-
-        <div class="field">
-            <label for="commission">Hoa hồng (₫)</label>
-            <input type="text" id="commission" th:field="*{commission}" inputmode="numeric"
-                   th:classappend="${#fields.hasErrors('commission')} ? 'invalid'">
-            <small>Thu nhập của trung tâm, khác với giá trị giao dịch.</small>
-            <span class="error" th:if="${#fields.hasErrors('commission')}" th:errors="*{commission}"></span>
-        </div>
-
-        <p><small>Nhân viên phụ trách là tài khoản đang đăng nhập. Giao dịch mới có trạng thái "Đang xử lý".</small></p>
-
-        <div class="actions">
-            <button type="submit">Tạo giao dịch</button>
-            <a class="button secondary" th:href="@{/administrator/transactions}">Hủy</a>
-        </div>
-    </form>
-</main>
+                    <input type="hidden" th:field="*{needId}">
+                    <div th:if="${current == null}">
+                        <label for="realEstateId">Bất động sản</label>
+                        <select id="realEstateId" name="realEstateId">
+                            <option value="">-- Chọn bất động sản --</option>
+                            <option th:each="r : ${realEstates}" th:value="${r.id}" th:selected="${r.id == transactionDto.realEstateId}"
+                                    th:text="${r.title + ' - ' + r.district + ' (chủ sở hữu: ' + r.sellerName + ')'}"></option>
+                        </select>
+                        <small class="error" th:errors="*{realEstateId}"></small>
+                    </div>
+                    <div th:if="${current != null}">
+                        <input type="hidden" th:field="*{realEstateId}">
+                        <p th:text="'Bất động sản: ' + ${current.realEstateTitle} + ' | Bên bán: ' + ${current.sellerName}"></p>
+                    </div>
+                    <div>
+                        <label for="buyerId">Bên mua</label>
+                        <select id="buyerId" th:field="*{buyerId}">
+                            <option value="">-- Chọn bên mua --</option>
+                            <option th:each="b : ${buyers}" th:value="${b.id}" th:text="${b.fullName + ' - ' + b.phone}"></option>
+                        </select>
+                        <small class="error" th:errors="*{buyerId}"></small>
+                    </div>
+                    <div>
+                        <label for="dealValue">Giá trị giao dịch (₫)</label>
+                        <input id="dealValue" th:field="*{dealValue}" inputmode="numeric">
+                        <small class="error" th:errors="*{dealValue}"></small>
+                    </div>
+                    <div>
+                        <label for="commission">Hoa hồng (₫)</label>
+                        <input id="commission" th:field="*{commission}" inputmode="numeric">
+                        <small class="error" th:errors="*{commission}"></small>
+                    </div>
+                    <div>
+                        <label for="note">Ghi chú</label>
+                        <textarea id="note" th:field="*{note}" rows="3" maxlength="2000"></textarea>
+                        <small class="error" th:errors="*{note}"></small>
+                    </div>
+                    <div class="management-actions">
+                        <button type="submit" class="admin-btn">Lưu</button>
+                        <a class="admin-btn admin-btn-outline" th:href="@{/administrator/transactions}">Hủy</a>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
 </body>
 </html>

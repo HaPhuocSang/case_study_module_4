@@ -18,6 +18,7 @@
     <a th:href="@{/administrator/customers}" th:classappend="${activeMenu == 'customer'} ? ' active'"><span>♙</span> Khách hàng</a>
     <a sec:authorize="hasRole('ADMIN')" th:href="@{/administrator/employees}" th:classappend="${activeMenu == 'employee'} ? ' active'"><span>♧</span> Nhân viên</a>
     <a th:href="@{/administrator/customerNeeds}" th:classappend="${activeMenu == 'customerNeed'} ? ' active'"><span>⌕</span> Nhu cầu khách hàng</a>
+    <a th:href="@{/administrator/transactions}" th:classappend="${activeMenu == 'transaction'} ? ' active'"><span>⇄</span> Giao dịch</a>
     <a sec:authorize="hasRole('ADMIN')" th:href="@{/administrator/notifications}" th:classappend="${activeMenu == 'notification'} ? ' active'"><span>♧</span> Quản lý thông báo</a>
     <a th:href="@{/notifications}"><span>✉</span> Thông báo</a>
     <a th:href="@{/administrator/formDocuments}" th:classappend="${activeMenu == 'document'} ? ' active'"><span>▤</span> Hồ sơ biểu mẫu</a>
