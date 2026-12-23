@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gợi ý giao dịch | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='customerNeed', pageTitle='Gợi ý giao dịch'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">SUGGESTION</div>
+                    <h1 th:text="'Bất động sản phù hợp với ' + ${needDto.customerName}"></h1>
+                </div>
+                <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customerNeeds/{id}/detail(id=${needDto.id})}">← Quay lại</a>
+            </div>
+            <section class="management-card">
+                <div class="management-table-wrap">
+                    <table class="management-table">
+                        <thead>
+                        <tr><th>Bất động sản</th><th>Khu vực</th><th>Diện tích</th><th>Tổng giá</th><th>Thao tác</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="r : ${realEstates}">
+                            <td><a th:href="@{/administrator/realEstates/{id}/detail(id=${r.id})}" th:text="${r.title}"></a></td>
+                            <td th:text="${r.district + ', ' + r.city}"></td>
+                            <td th:text="${r.area + ' m²'}"></td>
+                            <td th:text="${#numbers.formatDecimal(r.totalPrice, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></td>
+                            <td><a class="admin-btn" th:href="@{/administrator/transactions/create(realEstateId=${r.id}, buyerId=${needDto.customerId}, needId=${needDto.id})}">Tạo giao dịch</a></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(realEstates)}">
+                            <td colspan="5" style="text-align:center;padding:30px">Chưa có bất động sản phù hợp.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>
