@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết giao dịch</title>
+    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+    <link rel="stylesheet" th:href="@{/css/b-common.css}">
+</head>
+<body>
+<main>
+    <h1 th:text="'Giao dịch ' + ${transactionDto.code}"></h1>
+    <p class="notice ok" th:if="${message != null}" th:text="${message}"></p>
+    <p class="notice bad" th:if="${error != null}" th:text="${error}"></p>
+    <div class="panel">
+        <dl>
+            <dt>Trạng thái</dt><dd><span class="badge" th:text="${transactionDto.statusName}"></span></dd>
+            <dt>Bất động sản</dt>
+            <dd>
+                <a th:if="${!transactionDto.realEstateDeleted}" th:href="@{/administrator/realEstates/{id}/detail(id=${transactionDto.realEstateId})}" th:text="${transactionDto.realEstateTitle}"></a>
+                <span th:if="${transactionDto.realEstateDeleted}" th:text="${transactionDto.realEstateTitle + ' (đã xóa)'}"></span>
+            </dd>
+            <dt>Bên mua</dt>
+            <dd>
+                <a th:if="${!transactionDto.buyerDeleted}" th:href="@{/administrator/customers/{id}/detail(id=${transactionDto.buyerId})}" th:text="${transactionDto.buyerName + ' - ' + transactionDto.buyerPhone}"></a>
+                <span th:if="${transactionDto.buyerDeleted}" th:text="${transactionDto.buyerName + ' - ' + transactionDto.buyerPhone + ' (đã xóa)'}"></span>
+            </dd>
+            <dt>Bên bán</dt>
+            <dd>
+                <a th:if="${!transactionDto.sellerDeleted}" th:href="@{/administrator/customers/{id}/detail(id=${transactionDto.sellerId})}" th:text="${transactionDto.sellerName + ' - ' + transactionDto.sellerPhone}"></a>
+                <span th:if="${transactionDto.sellerDeleted}" th:text="${transactionDto.sellerName + ' - ' + transactionDto.sellerPhone + ' (đã xóa)'}"></span>
+            </dd>
+            <dt>Nhân viên phụ trách</dt><dd th:text="${transactionDto.employeeName + ' (' + transactionDto.employeeCode + ')'}"></dd>
+            <dt>Giá trị giao dịch</dt>
+            <dd th:text="${#numbers.formatDecimal(transactionDto.dealValue, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></dd>
+            <dt>Hoa hồng</dt>
+            <dd th:text="${#numbers.formatDecimal(transactionDto.commission, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></dd>
+            <dt>Ngày tạo</dt>
+            <dd th:text="${transactionDto.createdAt != null} ? ${#temporals.format(transactionDto.createdAt, 'dd/MM/yyyy HH:mm')} : ''"></dd>
+            <dt>Ngày kết thúc</dt>
+            <dd th:text="${transactionDto.completedAt != null} ? ${#temporals.format(transactionDto.completedAt, 'dd/MM/yyyy HH:mm')} : ''"></dd>
+        </dl>
+        <div class="actions">
+            <a class="button secondary" th:href="@{/administrator/transactions}">Quay lại danh sách</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>
