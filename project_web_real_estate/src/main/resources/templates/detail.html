@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chi tiết bất động sản | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <div class="eyebrow">Chi tiết bất động sản</div>
+            <h1 th:text="${realEstate.title}">Bất động sản</h1>
+            <p class="muted" th:text="${realEstate.fullAddress}"></p></div>
+        <a class="btn btn-outline" th:href="@{/search}">← Quay lại tìm kiếm</a></div>
+    <div class="detail-layout">
+        <section><img class="detail-cover" th:if="${!#lists.isEmpty(images)}" th:src="${images[0].url}" alt="Ảnh bất động sản">
+            <div class="detail-cover" th:if="${#lists.isEmpty(images)}" style="background:#e8edf2;display:grid;place-items:center;color:#8994a3">Chưa có hình ảnh</div>
+            <div class="gallery" th:if="${!#lists.isEmpty(images)}"><img th:each="image : ${images}" th:src="${image.url}" alt="Hình ảnh bất động sản"></div>
+            <div class="content-card" style="margin-top:22px"><h2 class="section-title" style="font-size:24px">Thông tin
+                chi tiết</h2>
+                <p th:text="${realEstate.note != null ? realEstate.note : 'Thông tin đang được cập nhật.'}"></p>
+                <div class="detail-list">
+                    <div><small>Loại bất động sản</small><strong th:text="${realEstate.typeName}"></strong></div>
+                    <div><small>Trạng thái</small><strong th:text="${realEstate.statusName}"></strong></div>
+                    <div><small>Diện tích</small><strong th:text="${realEstate.area + ' m²'}"></strong></div>
+                    <div><small>Hướng</small><strong th:text="${realEstate.directionName}"></strong></div>
+                    <div><small>Khu vực</small><strong th:text="${realEstate.district + ', ' + realEstate.city}"></strong></div>
+                    <div><small>Địa chỉ</small><strong th:text="${realEstate.fullAddress}"></strong></div>
+                </div>
+            </div>
+        </section>
+        <aside class="content-card detail-info">
+            <div class="eyebrow">Giá niêm yết</div>
+            <div class="detail-price" th:text="${#numbers.formatDecimal(realEstate.totalPrice,1,'POINT',0,'COMMA') + ' ₫'}"></div>
+            <h1 th:text="${realEstate.title}"></h1>
+            <p class="muted" th:text="${realEstate.fullAddress}"></p>
+            <div class="detail-list">
+                <div><small>Diện tích</small><strong th:text="${realEstate.area + ' m²'}"></strong></div>
+                <div><small>Đơn giá/m²</small><strong th:text="${#numbers.formatDecimal(realEstate.unitPrice,1,'POINT',0,'COMMA') + ' ₫'}"></strong></div>
+            </div>
+            <p class="muted">Để biết thêm thông tin về bất động sản này, vui lòng liên hệ đội ngũ tư vấn của chúng tôi.</p><a class="btn btn-primary" style="width:100%" th:href="@{/support}">Liên hệ tư vấn ↗</a></aside>
+    </div>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

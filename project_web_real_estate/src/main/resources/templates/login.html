@@ -2,35 +2,36 @@
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng nhập</title>
-    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng nhập | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
-<main>
-    <h1>Đăng nhập hệ thống</h1>
-
-    <p class="notice bad" th:if="${errorMessage != null}" th:text="${errorMessage}"></p>
-    <p class="notice ok" th:if="${successMessage != null}" th:text="${successMessage}"></p>
-    <p class="notice ok" th:if="${param.logout}">Bạn đã đăng xuất thành công.</p>
-
-    <!-- Không dùng thuộc tính required: để server trả đúng các thông báo "Xin mời nhập..." theo SRS -->
-    <form class="panel" th:action="@{/login}" method="post">
-        <div class="field">
-            <label for="username">Tài khoản</label>
-            <input type="text" id="username" name="username" autocomplete="username" autofocus>
-        </div>
-        <div class="field">
-            <label for="password">Mật khẩu</label>
-            <input type="password" id="password" name="password" autocomplete="current-password">
-        </div>
-        <div class="field">
-            <label>
-                <input type="checkbox" id="rememberMe" name="rememberMe"> Nhớ mật khẩu
-            </label>
-        </div>
-        <button type="submit">Đăng nhập</button>
-    </form>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="auth-layout">
+    <section class="auth-visual">
+        <div>
+            <div class="eyebrow">AURELIA REAL ESTATE</div>
+            <h2>Chạm đến chuẩn mực sống khác biệt.</h2>
+            <p>Không gian riêng của bạn bắt đầu từ đây.</p></div>
+    </section>
+    <section class="auth-content">
+        <div class="auth-card">
+            <div class="eyebrow">Chào mừng trở lại</div>
+            <h1>Đăng nhập</h1>
+            <p class="muted">Đăng nhập để tiếp tục trải nghiệm dịch vụ.</p>
+            <p class="notice bad" th:if="${error != null}" th:text="${error}"></p>
+            <p class="notice ok" th:if="${param.logout}">Bạn đã đăng xuất thành công.</p>
+            <p class="notice ok" th:if="${param.passwordChanged}">Mật khẩu đã thay đổi. Vui lòng đăng nhập lại.</p>
+            <form th:action="@{/login}" method="post">
+                <div class="field"><label for="username">Tài khoản</label><input type="text" id="username" name="username" autocomplete="username" autofocus></div>
+                <div class="field"><label for="password">Mật khẩu</label><input type="password" id="password" name="password" autocomplete="current-password"></div>
+                <button class="btn btn-primary" type="submit">Đăng nhập <span>→</span></button>
+            </form>
+            <p class="auth-note">Thông tin đăng nhập được bảo mật theo chính sách của hệ thống.</p></div>
+    </section>
 </main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/js/app.js}"></script>
 </body>
 </html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tìm kiếm bất động sản | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <div class="eyebrow">Danh mục bất động sản</div>
+            <h1>Tìm kiếm không gian phù hợp</h1>
+            <p class="muted">Lọc và khám phá những lựa chọn dành riêng cho nhu cầu của bạn.</p></div>
+    </div>
+    <form class="panel filters" th:action="@{/search}" method="get">
+        <div class="field" style="flex:2;min-width:190px"><label for="keyword">Từ khóa</label><input id="keyword" name="keyword" th:value="${keyword}" placeholder="Tên hoặc mô tả bất động sản"></div>
+        <div class="field" style="flex:1;min-width:150px"><label for="typeId">Loại bất động sản</label><select id="typeId" name="typeId">
+            <option value="">Tất cả</option>
+            <option th:each="t : ${types}" th:value="${t.id}" th:text="${t.name}" th:selected="${t.id == typeId}"></option>
+        </select></div>
+        <div class="field" style="flex:1;min-width:140px"><label for="city">Tỉnh/thành phố</label><input id="city" name="city" th:value="${city}" placeholder="Khu vực"></div>
+        <div class="field" style="flex:1;min-width:140px"><label for="district">Quận/huyện</label><input id="district" name="district" th:value="${district}" placeholder="Quận/huyện"></div>
+        <div class="field filter-actions">
+            <button class="btn btn-primary" type="submit">Tìm kiếm</button>
+            <a class="btn btn-outline" th:href="@{/search}">Đặt lại</a>
+        </div>
+    </form>
+    <div class="section-head">
+        <div><h2 class="section-title">Kết quả tìm kiếm</h2>
+            <p th:text="${realEstatePage.totalElements + ' bất động sản được tìm thấy'}">Kết quả</p></div>
+    </div>
+    <div class="property-grid">
+        <article class="property-card" th:each="r : ${realEstatePage.content}"><a th:href="@{/real-estates/{id}/detail(id=${r.id})}"><img class="property-image" th:src="${primaryImages[r.id] != null ? primaryImages[r.id] : 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80'}" alt="Ảnh bất động sản">
+            <div class="property-body"><span class="property-type" th:text="${r.typeName}"></span>
+                <h3 class="property-title" th:text="${r.title}"></h3>
+                <div class="property-location" th:text="${r.district + ', ' + r.city}"></div>
+                <div class="property-meta"><span th:text="${r.area + ' m²'}"></span><span th:text="${r.statusName}"></span></div>
+                <div class="property-price" th:text="${#numbers.formatDecimal(r.totalPrice,1,'POINT',0,'COMMA') + ' ₫'}"></div>
+            </div>
+        </a></article>
+        <div class="panel" th:if="${realEstatePage.empty}">Không tìm thấy bất động sản phù hợp với tiêu chí của bạn.</div>
+    </div>
+    <div class="pager" th:if="${realEstatePage.totalPages > 1}"><a class="btn btn-outline btn-sm" th:if="${realEstatePage.hasPrevious()}" th:href="@{/search(page=${page - 1},keyword=${keyword},typeId=${typeId},statusId=${statusId},city=${city},district=${district})}">← Trước</a><span th:text="${'Trang ' + (page + 1) + ' / ' + realEstatePage.totalPages}"></span><a class="btn btn-outline btn-sm" th:if="${realEstatePage.hasNext()}" th:href="@{/search(page=${page + 1},keyword=${keyword},typeId=${typeId},statusId=${statusId},city=${city},district=${district})}">Sau →</a></div>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

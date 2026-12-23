@@ -27,6 +27,7 @@ public class TransactionToTransactionDtoConverter implements Converter<Transacti
         dto.setEmployeeName(transaction.getEmployee().getFullName());
         dto.setDealValue(transaction.getDealValue());
         dto.setCommission(transaction.getCommission());
+        dto.setNote(transaction.getNote());
         dto.setStatusId(transaction.getStatus().getId());
         dto.setStatusCode(transaction.getStatus().getCode());
         dto.setStatusName(transaction.getStatus().getName());

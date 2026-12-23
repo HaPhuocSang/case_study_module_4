@@ -14,7 +14,7 @@ import java.nio.file.Path;
 public class UploadResourceConfig implements WebMvcConfigurer {
     private final Path uploadRoot;
 
-    public UploadResourceConfig(@Value("${app.upload-dir:uploads}") String uploadDir) {
+    public UploadResourceConfig(@Value("${app.upload.real-estate-images:uploads/real-estates}") String uploadDir) {
         this.uploadRoot = Path.of(uploadDir).toAbsolutePath().normalize();
     }
 
@@ -29,6 +29,6 @@ public class UploadResourceConfig implements WebMvcConfigurer {
         if (!location.endsWith("/")) {
             location += "/";
         }
-        registry.addResourceHandler("/uploads/**").addResourceLocations(location);
+        registry.addResourceHandler("/uploads/real-estates/**").addResourceLocations(location);
     }
 }

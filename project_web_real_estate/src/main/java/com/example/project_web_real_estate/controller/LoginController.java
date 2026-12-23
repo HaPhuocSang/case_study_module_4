@@ -15,15 +15,13 @@ public class LoginController {
             "emptyPassword", "Mật khẩu không được để trống!",
             "badCredentials", "Sai mật khẩu. Xin mời nhập lại!",
             "unknown", "Đăng nhập thất bại. Vui lòng thử lại sau!");
+
     @GetMapping("/login")
-    public String loginPage(@RequestParam(value = "error", defaultValue = "")String error, Model model) {
+    public String loginPage(@RequestParam(value = "error", defaultValue = "") String error, Model model) {
         model.addAttribute("error", LOGIN_ERRORS.get(error));
         return "login";
     }
-    @GetMapping
-    public String index() {
-        return "index";
-    }
+
     @GetMapping("/403")
     public String error403() {
         return "403";

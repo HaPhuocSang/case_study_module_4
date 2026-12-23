@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="topbar" class="admin-topbar">
+    <div class="topbar-left">
+        <button type="button" id="sidebarToggle" class="sidebar-toggle">☰</button>
+        <div>
+            <small>ADMINISTRATION</small>
+            <h2 th:text="${pageTitle ?: 'Dashboard'}">Dashboard</h2>
+        </div>
+    </div>
+    <div class="topbar-right">
+        <a th:href="@{/}" class="view-website">Xem website ↗</a>
+        <div class="topbar-user">
+            <span class="account-avatar" th:text="${#strings.substring(#authentication.name,0,1).toUpperCase()}">A</span>
+            <span th:text="${#authentication.name}">Administrator</span>
+        </div>
+    </div>
+</header>
+</body>
+</html>

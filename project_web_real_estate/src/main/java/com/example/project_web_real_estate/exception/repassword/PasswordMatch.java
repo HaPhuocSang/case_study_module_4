@@ -10,7 +10,7 @@ import java.lang.annotation.*;
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface PasswordMatch {
-    String message() default "M?t kh?u kh�ng kh?p";
+    String message() default "Mật khẩu không khớp";
 
     Class<?>[] groups() default {};
 

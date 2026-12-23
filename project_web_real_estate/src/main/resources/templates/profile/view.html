@@ -3,33 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thông tin cá nhân</title>
-    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
+    <title>Thông tin cá nhân | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/profile.css}">
 </head>
 <body>
-<main>
-    <h1>Thông tin cá nhân</h1>
-
-    <p class="notice ok" th:if="${message != null}" th:text="${message}"></p>
-
-    <div class="panel">
-        <dl>
-            <dt>Mã nhân viên</dt><dd th:text="${profile.employeeCode}"></dd>
-            <dt>Họ và tên</dt><dd th:text="${profile.fullName}"></dd>
-            <dt>Ngày sinh</dt><dd th:text="${profile.birthday}"></dd>
-            <dt>Giới tính</dt><dd th:text="${profile.genderName}"></dd>
-            <dt>Chức vụ</dt><dd th:text="${profile.positionName}"></dd>
-            <dt>Trạng thái</dt><dd th:text="${profile.employeeStatusName}"></dd>
-            <dt>Địa chỉ</dt><dd th:text="${profile.address}"></dd>
-            <dt>Số điện thoại</dt><dd th:text="${profile.phone}"></dd>
-            <dt>Email</dt><dd th:text="${profile.email}"></dd>
-        </dl>
-        <div class="actions">
-            <a class="button" th:href="@{/profile/edit}">Sửa thông tin</a>
-            <a class="button secondary" th:href="@{/profile/change-password}">Đổi mật khẩu</a>
-            <a class="button secondary" th:href="@{/}">Trang chủ</a>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="profile-page">
+    <div class="profile-heading">
+        <div>
+            <div class="eyebrow">TÀI KHOẢN CỦA TÔI</div>
+            <h1>Thông tin cá nhân</h1>
+            <p>Quản lý thông tin và cập nhật hồ sơ cá nhân của bạn.</p>
+        </div>
+        <div class="profile-breadcrumb">
+            <a th:href="@{/}">Trang chủ</a>
+            <span>/</span>
+            <span>Thông tin cá nhân</span>
         </div>
     </div>
+    <div class="profile-notice"
+         th:if="${message != null}"
+         th:text="${message}">
+    </div>
+    <div class="profile-layout">
+        <aside class="profile-sidebar">
+            <div class="profile-cover">
+                <div class="cover-decoration"></div>
+            </div>
+            <div class="profile-avatar">
+                <span th:text="${#strings.substring(profile.fullName, 0, 1)}">A</span>
+            </div>
+            <div class="profile-user">
+                <h2 th:text="${profile.fullName}">Nguyễn Văn A</h2>
+                <p th:text="${profile.positionName}">Nhân viên</p>
+                <span class="profile-status" th:text="${profile.employeeStatusName}">Đang làm việc</span>
+            </div>
+            <div class="profile-divider"></div>
+            <div class="profile-employee-code">
+                <span>MÃ NHÂN VIÊN</span>
+                <strong th:text="${profile.employeeCode}">NV-2026</strong>
+            </div>
+            <div class="profile-sidebar-actions">
+                <a th:href="@{/profile/edit}" class="profile-btn primary">
+                    <span>✎</span>
+                    Chỉnh sửa hồ sơ
+                </a>
+                <a th:href="@{/profile/change-password}"
+                   class="profile-btn secondary">
+                    <span>⌑</span>
+                    Đổi mật khẩu
+                </a>
+            </div>
+        </aside>
+        <section class="profile-content">
+            <div class="profile-section-header">
+                <div>
+                    <span class="eyebrow">PERSONAL INFORMATION</span>
+                    <h2>Thông tin chi tiết</h2>
+                    <p>Thông tin cá nhân và liên hệ của nhân viên.</p>
+                </div>
+            </div>
+            <div class="profile-info-card">
+                <div class="profile-card-heading">
+                    <div class="profile-icon">♙</div>
+                    <div>
+                        <h3>Thông tin cơ bản</h3>
+                        <p>Thông tin định danh cá nhân</p>
+                    </div>
+                </div>
+                <div class="profile-info-grid">
+                    <div class="profile-info-item">
+                        <span>Họ và tên</span>
+                        <strong th:text="${profile.fullName}">Nguyễn Văn A</strong>
+                    </div>
+                    <div class="profile-info-item">
+                        <span>Ngày sinh</span>
+                        <strong th:text="${profile.birthday}">01/01/2000</strong>
+                    </div>
+                    <div class="profile-info-item">
+                        <span>Giới tính</span>
+                        <strong th:text="${profile.genderName}">Nam</strong>
+                    </div>
+                    <div class="profile-info-item">
+                        <span>Chức vụ</span>
+                        <strong th:text="${profile.positionName}">Quản lý</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-info-card">
+                <div class="profile-card-heading">
+                    <div class="profile-icon">✉</div>
+                    <div>
+                        <h3>Thông tin liên hệ</h3>
+                        <p>Thông tin liên lạc của nhân viên</p>
+                    </div>
+                </div>
+                <div class="profile-info-grid">
+                    <div class="profile-info-item">
+                        <span>Email</span>
+                        <strong th:text="${profile.email}">email@gmail.com</strong>
+                    </div>
+                    <div class="profile-info-item">
+                        <span>Số điện thoại</span>
+                        <strong th:text="${profile.phone}">0900000000</strong>
+                    </div>
+                    <div class="profile-info-item full">
+                        <span>Địa chỉ</span>
+                        <strong th:text="${profile.address}">Đà Nẵng</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-bottom-actions">
+                <a th:href="@{/}" class="profile-home-btn">← Quay về trang chủ</a>
+            </div>
+        </section>
+    </div>
 </main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/js/app.js}"></script>
 </body>
 </html>

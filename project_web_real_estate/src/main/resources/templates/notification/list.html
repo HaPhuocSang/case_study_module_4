@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý thông báo | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+    <link rel="stylesheet" th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='notification', pageTitle='Thông báo'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">NOTIFICATION MANAGEMENT</div>
+                    <h1>Quản lý thông báo</h1>
+                    <p>Quản lý thông tin và thông báo nội bộ.</p>
+                </div>
+                <a class="admin-btn" th:href="@{/administrator/notifications/create}">+ Tạo thông báo</a>
+            </div>
+            <div class="admin-notice success" th:if="${message}" th:text="${message}"></div>
+            <section class="management-card">
+                <div class="management-table-wrap">
+                    <table class="management-table">
+                        <thead>
+                        <tr>
+                            <th>Tiêu đề</th>
+                            <th>Loại thông báo</th>
+                            <th>Ngày thông báo</th>
+                            <th>Người tạo</th>
+                            <th>Thao tác</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="n : ${notifications.content}">
+                            <td><strong th:text="${n.title}"></strong></td>
+                            <td><span class="admin-badge" th:text="${n.notificationTypeName}"></span></td>
+                            <td th:text="${n.notificationDate != null ?  #temporals.format(n.notificationDate,'dd/MM/yyyy HH:mm') : '—'}"></td>
+                            <td th:text="${n.employeeName}"></td>
+                            <td>
+                                <div class="management-actions">
+                                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/notifications/{id}/detail(id=${n.id})}">Chi tiết</a>
+                                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/notifications/{id}/edit(id=${n.id})}">Sửa</a>
+                                    <form th:action="@{/administrator/notifications/delete}" method="post">
+                                        <button type="button" class="admin-btn admin-btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" th:attr="data-id=${n.id}, data-name=${n.title}, data-url=@{/administrator/notifications/delete}">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${notifications.isEmpty()}">
+                            <td colspan="5" style="text-align:center;padding:30px">Chưa có thông báo.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="management-footer" th:if="${notifications.totalPages > 1}">
+                    <a class="admin-btn admin-btn-outline" th:if="${notifications.hasPrevious()}" th:href="@{/administrator/notifications(page=${page - 1})}">← Trước</a>
+                    <span th:text="${'Trang ' + (page + 1) + ' / ' + notifications.totalPages}"></span>
+                    <a class="admin-btn admin-btn-outline" th:if="${notifications.hasNext()}" th:href="@{/administrator/notifications(page=${page + 1})}">Sau →</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/admin-layout :: deleteModal}"></div>
+<script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.js}"></script>
+<script th:src="@{/js/delete-modal.js}"></script>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

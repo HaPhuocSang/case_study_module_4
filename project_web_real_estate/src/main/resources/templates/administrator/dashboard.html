@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:with="pageTitle='Dashboard'" th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="dashboard-content">
+            <section class="welcome-row">
+                <div><p class="eyebrow">TỔNG QUAN HOẠT ĐỘNG</p><h1>Dashboard</h1><p class="welcome-text">Theo dõi tình hình kinh doanh bất động sản của bạn.</p></div>
+                <a class="button-primary" th:href="@{/administrator/statistical}">Xem báo cáo <span>↗</span></a>
+            </section>
+            <section class="kpi-grid" aria-label="Chỉ số tổng quan">
+                <article class="kpi-card"><div class="kpi-top"><span>Giao dịch thành công</span><span class="kpi-icon purple">⌁</span></div><strong class="kpi-value" th:text="${statistical.successCount}">0</strong><div class="kpi-foot"><span class="kpi-dot green"></span><span>Năm <b th:text="${currentYear}">2026</b></span></div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Tổng giá trị giao dịch</span><span class="kpi-icon blue">◈</span></div><strong class="kpi-value money" th:text="${#numbers.formatDecimal(statistical.totalDealValue, 1, 'POINT', 0, 'COMMA')} + ' ₫'">0 ₫</strong><div class="kpi-foot"><span class="kpi-dot blue-dot"></span><span>Giá trị giao dịch thành công</span></div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Tổng thu nhập</span><span class="kpi-icon gold">✧</span></div><strong class="kpi-value money" th:text="${#numbers.formatDecimal(statistical.totalIncome, 1, 'POINT', 0, 'COMMA')} + ' ₫'">0 ₫</strong><div class="kpi-foot"><span class="kpi-dot green"></span><span>Hoa hồng từ giao dịch</span></div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Tháng có giao dịch</span><span class="kpi-icon rose">▦</span></div><strong class="kpi-value" th:text="${#lists.size(statistical.monthlyCounts.?[#this > 0])} + ' / 12'">0 / 12</strong><div class="kpi-foot"><span class="kpi-dot rose-dot"></span><span>Số tháng phát sinh giao dịch</span></div></article>
+            </section>
+            <section class="dashboard-grid">
+                <article class="dashboard-card revenue-card">
+                    <div class="card-heading"><div><h2>Doanh thu theo tháng</h2><p>Giá trị hoa hồng từ giao dịch thành công · <span th:text="${currentYear}">2026</span></p></div><span class="card-tag">Cả năm</span></div>
+                    <div class="chart-wrap"><canvas id="revenueChart" aria-label="Biểu đồ doanh thu theo tháng" role="img"></canvas></div>
+                </article>
+                <article class="dashboard-card transactions-card">
+                    <div class="card-heading"><div><h2>Giao dịch theo tháng</h2><p>Số giao dịch thành công</p></div><span class="card-tag">12 tháng</span></div>
+                    <div class="chart-wrap small-chart"><canvas id="monthlyChart" aria-label="Biểu đồ giao dịch theo tháng" role="img"></canvas></div>
+                </article>
+                <article class="dashboard-card recent-card">
+                    <div class="card-heading"><div><h2>Giao dịch gần đây</h2><p>Các giao dịch thành công trong năm</p></div><a th:href="@{/administrator/statistical}">Xem tất cả ↗</a></div>
+                    <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Ngày hoàn tất</th><th>Vị trí bất động sản</th><th>Giá trị</th><th>Hoa hồng</th></tr></thead><tbody>
+                    <tr th:each="transaction : ${statistical.rows}"><td th:text="${#temporals.format(transaction.date, 'dd/MM/yyyy')}"></td><td class="location-cell" th:text="${transaction.location}"></td><td th:text="${#numbers.formatDecimal(transaction.dealValue, 1, 'POINT', 0, 'COMMA')} + ' ₫'"></td><td><span class="commission-pill" th:text="${#numbers.formatDecimal(transaction.income, 1, 'POINT', 0, 'COMMA')} + ' ₫'"></span></td></tr>
+                    <tr th:if="${#lists.isEmpty(statistical.rows)}"><td colspan="4" class="empty-state">Chưa có giao dịch thành công trong năm nay.</td></tr>
+                    </tbody></table></div>
+                </article>
+                <article class="dashboard-card quick-card">
+                    <div class="card-heading"><div><h2>Truy cập nhanh</h2><p>Các khu vực quản lý</p></div></div>
+                    <a class="quick-link" th:href="@{/administrator/realEstates}"><span class="quick-icon">⌂</span><span><strong>Bất động sản</strong><small>Quản lý danh sách và thông tin</small></span><b>›</b></a>
+                    <a class="quick-link" th:href="@{/administrator/customers}"><span class="quick-icon">♙</span><span><strong>Khách hàng</strong><small>Hồ sơ và thông tin khách hàng</small></span><b>›</b></a>
+                    <a class="quick-link" th:href="@{/administrator/customerNeeds}"><span class="quick-icon">⌕</span><span><strong>Nhu cầu khách hàng</strong><small>Theo dõi nhu cầu mua và thuê</small></span><b>›</b></a>
+                    <a class="quick-link" th:href="@{/administrator/statistical}"><span class="quick-icon">▥</span><span><strong>Báo cáo thống kê</strong><small>Xem báo cáo chi tiết</small></span><b>›</b></a>
+                </article>
+            </section>
+            <footer class="dashboard-footer">© <span th:text="${currentYear}">2026</span> AURELIA REAL ESTATE. All rights reserved.</footer>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/chart.umd.min.js}"></script>
+
+<script th:inline="javascript">
+    window.monthlyCounts = /*[[${statistical.monthlyCounts}]]*/ [];
+    window.transactionRows = /*[[${statistical.rows}]]*/ [];
+    console.log("Monthly counts:", window.monthlyCounts);
+    console.log("Transaction rows:", window.transactionRows);
+</script>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

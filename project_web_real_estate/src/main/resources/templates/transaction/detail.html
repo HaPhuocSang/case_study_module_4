@@ -2,48 +2,61 @@
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chi tiết giao dịch</title>
-    <link rel="stylesheet" th:href="@{/css/test-forms.css}">
-    <link rel="stylesheet" th:href="@{/css/b-common.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chi tiết giao dịch | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
 </head>
-<body>
-<main>
-    <h1 th:text="'Giao dịch ' + ${transactionDto.code}"></h1>
-    <p class="notice ok" th:if="${message != null}" th:text="${message}"></p>
-    <p class="notice bad" th:if="${error != null}" th:text="${error}"></p>
-    <div class="panel">
-        <dl>
-            <dt>Trạng thái</dt><dd><span class="badge" th:text="${transactionDto.statusName}"></span></dd>
-            <dt>Bất động sản</dt>
-            <dd>
-                <a th:if="${!transactionDto.realEstateDeleted}" th:href="@{/administrator/realEstates/{id}/detail(id=${transactionDto.realEstateId})}" th:text="${transactionDto.realEstateTitle}"></a>
-                <span th:if="${transactionDto.realEstateDeleted}" th:text="${transactionDto.realEstateTitle + ' (đã xóa)'}"></span>
-            </dd>
-            <dt>Bên mua</dt>
-            <dd>
-                <a th:if="${!transactionDto.buyerDeleted}" th:href="@{/administrator/customers/{id}/detail(id=${transactionDto.buyerId})}" th:text="${transactionDto.buyerName + ' - ' + transactionDto.buyerPhone}"></a>
-                <span th:if="${transactionDto.buyerDeleted}" th:text="${transactionDto.buyerName + ' - ' + transactionDto.buyerPhone + ' (đã xóa)'}"></span>
-            </dd>
-            <dt>Bên bán</dt>
-            <dd>
-                <a th:if="${!transactionDto.sellerDeleted}" th:href="@{/administrator/customers/{id}/detail(id=${transactionDto.sellerId})}" th:text="${transactionDto.sellerName + ' - ' + transactionDto.sellerPhone}"></a>
-                <span th:if="${transactionDto.sellerDeleted}" th:text="${transactionDto.sellerName + ' - ' + transactionDto.sellerPhone + ' (đã xóa)'}"></span>
-            </dd>
-            <dt>Nhân viên phụ trách</dt><dd th:text="${transactionDto.employeeName + ' (' + transactionDto.employeeCode + ')'}"></dd>
-            <dt>Giá trị giao dịch</dt>
-            <dd th:text="${#numbers.formatDecimal(transactionDto.dealValue, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></dd>
-            <dt>Hoa hồng</dt>
-            <dd th:text="${#numbers.formatDecimal(transactionDto.commission, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></dd>
-            <dt>Ngày tạo</dt>
-            <dd th:text="${transactionDto.createdAt != null} ? ${#temporals.format(transactionDto.createdAt, 'dd/MM/yyyy HH:mm')} : ''"></dd>
-            <dt>Ngày kết thúc</dt>
-            <dd th:text="${transactionDto.completedAt != null} ? ${#temporals.format(transactionDto.completedAt, 'dd/MM/yyyy HH:mm')} : ''"></dd>
-        </dl>
-        <div class="actions">
-            <a class="button secondary" th:href="@{/administrator/transactions}">Quay lại danh sách</a>
-        </div>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='transaction', pageTitle='Giao dịch'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">TRANSACTION DETAIL</div>
+                    <h1 th:text="'Giao dịch ' + ${transactionDto.code}"></h1>
+                </div>
+                <a class="admin-btn admin-btn-outline" th:href="@{/administrator/transactions}">Quay lại danh sách</a>
+            </div>
+            <div class="admin-notice success" th:if="${message}" th:text="${message}"></div>
+            <div class="admin-notice error" th:if="${error}" th:text="${error}"></div>
+            <section class="management-card">
+                <div class="management-details">
+                    <div><small>Trạng thái</small><strong><span class="admin-badge" th:text="${transactionDto.statusName}"></span></strong></div>
+                    <div><small>Bất động sản</small><strong>
+                        <a th:if="${!transactionDto.realEstateDeleted}" th:href="@{/administrator/realEstates/{id}/detail(id=${transactionDto.realEstateId})}" th:text="${transactionDto.realEstateTitle}"></a>
+                        <span th:if="${transactionDto.realEstateDeleted}" th:text="${transactionDto.realEstateTitle + ' (đã xóa)'}"></span>
+                    </strong></div>
+                    <div><small>Bên mua</small><strong>
+                        <a th:if="${!transactionDto.buyerDeleted}" th:href="@{/administrator/customers/{id}/detail(id=${transactionDto.buyerId})}" th:text="${transactionDto.buyerName + ' - ' + transactionDto.buyerPhone}"></a>
+                        <span th:if="${transactionDto.buyerDeleted}" th:text="${transactionDto.buyerName + ' (đã xóa)'}"></span>
+                    </strong></div>
+                    <div><small>Bên bán</small><strong>
+                        <a th:if="${!transactionDto.sellerDeleted}" th:href="@{/administrator/customers/{id}/detail(id=${transactionDto.sellerId})}" th:text="${transactionDto.sellerName + ' - ' + transactionDto.sellerPhone}"></a>
+                        <span th:if="${transactionDto.sellerDeleted}" th:text="${transactionDto.sellerName + ' (đã xóa)'}"></span>
+                    </strong></div>
+                    <div><small>Nhân viên phụ trách</small><strong th:text="${transactionDto.employeeName + ' (' + transactionDto.employeeCode + ')'}"></strong></div>
+                    <div><small>Giá trị giao dịch</small><strong th:text="${#numbers.formatDecimal(transactionDto.dealValue, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></strong></div>
+                    <div><small>Hoa hồng</small><strong th:text="${#numbers.formatDecimal(transactionDto.commission, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></strong></div>
+                    <div><small>Ghi chú</small><strong th:text="${transactionDto.note}"></strong></div>
+                    <div><small>Ngày tạo</small><strong th:text="${transactionDto.createdAt != null} ? ${#temporals.format(transactionDto.createdAt, 'dd/MM/yyyy HH:mm')} : ''"></strong></div>
+                    <div><small>Ngày kết thúc</small><strong th:text="${transactionDto.completedAt != null} ? ${#temporals.format(transactionDto.completedAt, 'dd/MM/yyyy HH:mm')} : ''"></strong></div>
+                </div>
+                <div class="management-actions" th:if="${transactionDto.statusCode == 'PROCESSING'}">
+                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/transactions/{id}/update(id=${transactionDto.id})}">Sửa</a>
+                    <form method="post" th:action="@{/administrator/transactions/{id}/success(id=${transactionDto.id})}" onsubmit="return confirm('Xác nhận giao dịch THÀNH CÔNG? Sau đó không thể sửa lại.')">
+                        <button type="submit" class="admin-btn">Thành công</button>
+                    </form>
+                    <form method="post" th:action="@{/administrator/transactions/{id}/fail(id=${transactionDto.id})}" onsubmit="return confirm('Xác nhận giao dịch THẤT BẠI? Sau đó không thể sửa lại.')">
+                        <button type="submit" class="admin-btn admin-btn-danger">Thất bại</button>
+                    </form>
+                </div>
+            </section>
+        </main>
     </div>
-</main>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
 </body>
 </html>

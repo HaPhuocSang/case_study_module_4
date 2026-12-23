@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header class="site-header" th:fragment="header">
+    <div class="header-inner">
+        <a class="brand" th:href="@{/}"><span class="brand-mark">A</span><span><strong>AURELIA</strong><small>REAL ESTATE</small></span></a>
+        <button class="nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false" data-nav-toggle>
+            <span></span><span></span><span></span></button>
+        <nav class="main-nav" data-nav>
+            <a th:href="@{/}">Trang chủ</a>
+            <a th:href="@{/search}">Bất động sản</a>
+            <a th:href="@{/support}">Hỗ trợ</a>
+        </nav>
+        <div class="header-actions">
+            <a class="btn btn-outline btn-sm" sec:authorize="isAnonymous()" th:href="@{/login}">Đăng nhập</a>
+            <div class="account-menu" sec:authorize="isAuthenticated()">
+                <button class="account-trigger" type="button" data-account-toggle><span class="avatar" th:text="${#strings.substring(#authentication.name,0,1).toUpperCase()}">U</span><span class="account-name" sec:authentication="name">Tài khoản</span><span class="chevron">⌄</span></button>
+                <div class="account-dropdown" data-account-menu>
+                    <a th:href="@{/profile}">Thông tin cá nhân</a>
+                    <a th:href="@{/profile/edit}">Chỉnh sửa hồ sơ</a>
+                    <a th:href="@{/profile/change-password}">Đổi mật khẩu</a>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-label" sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')">QUẢN LÝ</div>
+                    <a sec:authorize="hasRole('ADMIN')" th:href="@{/administrator/dashboard}">Dashboard</a>
+                    <a sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')" th:href="@{/administrator/formDocuments}">Hồ sơ biểu mẫu</a>
+                    <a sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')" th:href="@{/administrator/realEstates}">Bất động sản</a>
+                    <a sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')" th:href="@{/administrator/customers}">Khách hàng</a>
+                    <a sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')" th:href="@{/administrator/customerNeeds}">Nhu cầu khách hàng</a>
+                    <a sec:authorize="hasRole('ADMIN')" th:href="@{/administrator/employees}">Nhân viên</a>
+                    <a sec:authorize="hasRole('ADMIN')" th:href="@{/administrator/statistical}">Thống kê</a>
+                    <a sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')" th:href="@{/notifications}">Thông báo</a>
+                    <div class="dropdown-divider"></div>
+                    <form th:action="@{/logout}" method="post">
+                        <button class="dropdown-logout" type="submit">Đăng xuất</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+</body>
+</html>

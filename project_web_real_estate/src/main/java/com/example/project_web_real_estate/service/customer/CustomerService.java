@@ -1,5 +1,6 @@
 package com.example.project_web_real_estate.service.customer;
 
+import com.example.project_web_real_estate.repository.ITransactionRepository;
 import com.example.project_web_real_estate.converter.customer.CustomerToCustomerDtoConverter;
 import com.example.project_web_real_estate.dto.CustomerDto;
 import com.example.project_web_real_estate.entity.Customer;
@@ -28,12 +29,14 @@ public class CustomerService implements ICustomerService {
     private final ICustomerTypeRepository customerTypeRepository;
     private final IGenderRepository genderRepository;
     private final CustomerToCustomerDtoConverter customerToCustomerDtoConverter;
+    private final ITransactionRepository transactionRepository;
 
-    public CustomerService(ICustomerRepository customerRepository, ICustomerTypeRepository customerTypeRepository, IGenderRepository genderRepository, CustomerToCustomerDtoConverter customerToCustomerDtoConverter) {
+    public CustomerService(ICustomerRepository customerRepository, ICustomerTypeRepository customerTypeRepository, IGenderRepository genderRepository, CustomerToCustomerDtoConverter customerToCustomerDtoConverter, ITransactionRepository transactionRepository) {
         this.customerRepository = customerRepository;
         this.customerTypeRepository = customerTypeRepository;
         this.genderRepository = genderRepository;
         this.customerToCustomerDtoConverter = customerToCustomerDtoConverter;
+        this.transactionRepository = transactionRepository;
     }
 
     @Override
@@ -77,6 +80,9 @@ public class CustomerService implements ICustomerService {
         if (!containsType(newTypes, BUYER) && customerRepository.countActiveNeeds(customer.getId()) > 0) {
             throw new IllegalArgumentException("Không thể bỏ loại Người mua vì khách hàng đang có nhu cầu mua!");
         }
+        if (!containsType(newTypes, BUYER) && isBuyingNow(customer.getId())) {
+            throw new IllegalArgumentException("Không thể bỏ loại Người mua vì khách hàng đang có giao dịch xử lý!");
+        }
         copyFields(customer, customerDto);
         customer.setTypes(newTypes);
         customerRepository.save(customer);
@@ -92,8 +98,15 @@ public class CustomerService implements ICustomerService {
         if (customerRepository.countActiveNeeds(id) > 0) {
             throw new IllegalArgumentException("Không thể xóa vì khách hàng đang có nhu cầu mua!");
         }
+        if (isBuyingNow(id)) {
+            throw new IllegalArgumentException("Không thể xóa vì khách hàng đang là bên mua của giao dịch đang xử lý!");
+        }
         customer.markDeleted();
         customerRepository.save(customer);
+    }
+
+    private boolean isBuyingNow(Long customerId) {
+        return transactionRepository.existsByBuyerIdAndStatusCode(customerId, "PROCESSING");
     }
 
     private Customer findCustomer(Long id) {

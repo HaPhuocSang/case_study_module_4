@@ -10,7 +10,7 @@ import java.lang.annotation.*;
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ValidOldPassword {
-    String message() default "M?t kh?u c? kh�ng ?�ng";
+    String message() default "Mật khẩu củ không đúng";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
 }
