@@ -39,6 +39,39 @@
                     <a class="admin-btn" th:href="@{/administrator/customers/{id}/update(id=${customerDto.id})}">Chỉnh sửa hồ sơ</a>
                 </div>
             </section>
+            <section class="management-card">
+                <h3>Bất động sản đang sở hữu</h3>
+                <div class="management-table-wrap">
+                    <table class="management-table">
+                        <thead><tr><th>Tiêu đề</th><th>Tổng giá</th><th>Trạng thái</th></tr></thead>
+                        <tbody>
+                        <tr th:each="r : ${realEstates}">
+                            <td><a th:href="@{/administrator/realEstates/{id}/detail(id=${r.id})}" th:text="${r.title}"></a></td>
+                            <td th:text="${#numbers.formatDecimal(r.totalPrice, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></td>
+                            <td th:text="${r.statusName}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(realEstates)}"><td colspan="3">Chưa có bất động sản.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="management-card">
+                <h3>Nhu cầu mua</h3>
+                <div class="management-table-wrap">
+                    <table class="management-table">
+                        <thead><tr><th>Loại</th><th>Khu vực</th><th>Ngân sách</th><th>Trạng thái</th></tr></thead>
+                        <tbody>
+                        <tr th:each="n : ${needs}">
+                            <td><a th:href="@{/administrator/customerNeeds/{id}/detail(id=${n.id})}" th:text="${n.typeName}"></a></td>
+                            <td th:text="${(n.district != null ? n.district + ', ' : '') + n.city}"></td>
+                            <td th:text="${#numbers.formatDecimal(n.budget, 1, 'POINT', 0, 'COMMA') + ' ₫'}"></td>
+                            <td th:text="${n.statusName}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(needs)}"><td colspan="4">Chưa có nhu cầu.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </main>
     </div>
 </div>

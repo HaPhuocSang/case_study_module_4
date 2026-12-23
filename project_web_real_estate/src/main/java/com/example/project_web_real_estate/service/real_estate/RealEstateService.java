@@ -159,4 +159,10 @@ public class RealEstateService implements IRealEstateService {
     private String blankToNull(String value) {
         return value == null || value.isBlank() ? null : value.trim();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<RealEstateDto> findBySeller(Long customerId) {
+        return realEstateRepository.findBySellerIdAndIsDeletedFalseOrderByIdDesc(customerId).stream().map(realEstateConverter::convert).toList();
+    }
 }

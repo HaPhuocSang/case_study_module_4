@@ -40,6 +40,7 @@ public class TransactionDto {
     private BigDecimal commission;
     @Size(max = 2000, message = "Ghi chú tối đa 2000 ký tự!")
     private String note;
+    private Long needId;
     private Long statusId;
     private String statusCode;
     private String statusName;

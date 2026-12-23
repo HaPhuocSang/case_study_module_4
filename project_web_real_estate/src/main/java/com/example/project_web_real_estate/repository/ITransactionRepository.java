@@ -22,6 +22,8 @@ public interface ITransactionRepository extends JpaRepository<Transaction, Long>
 
     boolean existsByRealEstateIdAndStatusCode(Long realEstateId, String statusCode);
 
+    boolean existsByNeedIdAndStatusCode(Long needId, String statusCode);
+
     boolean existsByBuyerIdAndStatusCode(Long buyerId, String statusCode);
 
     /** Khóa dòng giao dịch để hai người không cùng đổi trạng thái một lúc. */

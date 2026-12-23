@@ -9,6 +9,29 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
     // ==========================================
+    // 8. SIDEBAR RESPONSIVE
+    // ==========================================
+    const sidebar = document.getElementById("adminSidebar");
+    const sidebarToggle = document.getElementById("sidebarToggle");
+
+    if (sidebar && sidebarToggle) {
+        sidebarToggle.addEventListener("click", function () {
+            sidebar.classList.toggle("open");
+        });
+
+        document.addEventListener("click", function (event) {
+            if (
+                window.innerWidth <= 900 &&
+                sidebar.classList.contains("open") &&
+                !sidebar.contains(event.target) &&
+                !sidebarToggle.contains(event.target)
+            ) {
+                sidebar.classList.remove("open");
+            }
+        });
+    }
+
+    // ==========================================
     // 1. KIỂM TRA CHART.JS
     // ==========================================
     if (typeof Chart === "undefined") {
@@ -254,41 +277,5 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
-
-    // ==========================================
-    // 8. SIDEBAR RESPONSIVE
-    // ==========================================
-    const sidebar = document.getElementById("adminSidebar");
-    const sidebarToggle = document.getElementById("sidebarToggle");
-
-    if (sidebar && sidebarToggle) {
-        sidebarToggle.addEventListener("click", function () {
-            sidebar.classList.toggle("open");
-        });
-
-        document.addEventListener("click", function (event) {
-            if (
-                window.innerWidth <= 900 &&
-                sidebar.classList.contains("open") &&
-                !sidebar.contains(event.target) &&
-                !sidebarToggle.contains(event.target)
-            ) {
-                sidebar.classList.remove("open");
-            }
-        });
-    }
-
-    // ==========================================
-    // 9. XÁC NHẬN CÁC FORM XÓA
-    // ==========================================
-    document.querySelectorAll("form[data-confirm]").forEach(form => {
-        form.addEventListener("submit", function (event) {
-            const message = form.dataset.confirm;
-
-            if (!window.confirm(message)) {
-                event.preventDefault();
-            }
-        });
-    });
 
 });

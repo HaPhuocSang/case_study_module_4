@@ -1,5 +1,7 @@
 package com.example.project_web_real_estate.controller;
 
+import com.example.project_web_real_estate.service.real_estate.IRealEstateService;
+import com.example.project_web_real_estate.service.customer_need.ICustomerNeedService;
 import com.example.project_web_real_estate.dto.CustomerDto;
 import com.example.project_web_real_estate.service.customer.ICustomerService;
 import com.example.project_web_real_estate.service.customer_type.ICustomerTypeService;
@@ -19,10 +21,15 @@ public class CustomerController {
     private final ICustomerTypeService customerTypeService;
     private final IGenderService genderService;
 
-    public CustomerController(ICustomerService customerService, ICustomerTypeService customerTypeService, IGenderService genderService) {
+    private final IRealEstateService realEstateService;
+    private final ICustomerNeedService needService;
+
+    public CustomerController(ICustomerService customerService, ICustomerTypeService customerTypeService, IGenderService genderService, IRealEstateService realEstateService, ICustomerNeedService needService) {
         this.customerService = customerService;
         this.customerTypeService = customerTypeService;
         this.genderService = genderService;
+        this.realEstateService = realEstateService;
+        this.needService = needService;
     }
 
     @GetMapping
@@ -84,6 +91,8 @@ public class CustomerController {
     @GetMapping("/{id}/detail")
     public String showDetail(@PathVariable("id") Long id, Model model) {
         model.addAttribute("customerDto", customerService.findById(id));
+        model.addAttribute("realEstates", realEstateService.findBySeller(id));
+        model.addAttribute("needs", needService.findByCustomer(id));
         return "customer/detail";
     }
 

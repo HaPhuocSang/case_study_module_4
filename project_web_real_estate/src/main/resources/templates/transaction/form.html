@@ -24,6 +24,7 @@
                       th:action="${current != null} ? @{/administrator/transactions/{id}/update(id=${current.id})} : @{/administrator/transactions/create}">
                     <div class="admin-notice error" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
 
+                    <input type="hidden" th:field="*{needId}">
                     <div th:if="${current == null}">
                         <label for="realEstateId">Bất động sản</label>
                         <select id="realEstateId" name="realEstateId">

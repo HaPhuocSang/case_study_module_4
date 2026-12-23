@@ -20,6 +20,8 @@
                 </div>
                 <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customerNeeds}">← Danh sách</a>
             </div>
+            <div class="admin-notice success" th:if="${message}" th:text="${message}"></div>
+            <div class="admin-notice error" th:if="${error}" th:text="${error}"></div>
             <section class="management-card">
                 <div class="management-details">
                     <div><small>Khách hàng</small><strong th:text="${needDto.customerName}"></strong></div>
@@ -37,6 +39,7 @@
                 </div>
                 <div class="management-footer">
                     <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customerNeeds}">Quay lại</a>
+                    <a class="admin-btn" th:if="${needDto.statusCode == 'OPEN'}" th:href="@{/administrator/customerNeeds/{id}/suggestions(id=${needDto.id})}">Gợi ý bất động sản</a>
                     <a class="admin-btn" th:if="${needDto.statusCode != 'FULFILLED'}" th:href="@{/administrator/customerNeeds/{id}/update(id=${needDto.id})}">Chỉnh sửa</a>
                 </div>
             </section>

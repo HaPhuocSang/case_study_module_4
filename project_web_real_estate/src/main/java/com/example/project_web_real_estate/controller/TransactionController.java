@@ -35,10 +35,11 @@ public class TransactionController {
     }
 
     @GetMapping("/create")
-    public String createTransaction(@RequestParam(required = false) Long realEstateId, @RequestParam(required = false) Long buyerId, Model model) {
+    public String createTransaction(@RequestParam(required = false) Long realEstateId, @RequestParam(required = false) Long buyerId, @RequestParam(required = false) Long needId, Model model) {
         TransactionDto transactionDto = new TransactionDto();
         transactionDto.setRealEstateId(realEstateId);
         transactionDto.setBuyerId(buyerId);
+        transactionDto.setNeedId(needId);
         transactionDto.setCommission(BigDecimal.ZERO);
         if (realEstateId != null) {
             try {

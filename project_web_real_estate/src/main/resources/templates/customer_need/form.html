@@ -66,7 +66,7 @@
                         <label for="statusesId">Trạng thái</label>
                         <select id="statusesId" th:field="*{statusId}">
                             <option value="">Chọn trạng thái</option>
-                            <option th:each="s : ${statuses}" th:value="${s.id}" th:text="${s.name}"></option>
+                            <option th:each="s : ${statuses}" th:if="${s.code != 'FULFILLED'}" th:value="${s.id}" th:text="${s.name}"></option>
                         </select>
                     </div>
 

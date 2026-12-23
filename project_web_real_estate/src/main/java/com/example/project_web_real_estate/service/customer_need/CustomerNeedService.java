@@ -33,7 +33,9 @@ public class CustomerNeedService implements ICustomerNeedService {
     private final CustomerNeedToCustomerNeedDtoConverter needConverter;
     private final CustomerToCustomerDtoConverter customerConverter;
 
-    public CustomerNeedService(ICustomerNeedRepository needRepository, ICustomerRepository customerRepository, IRealEstateTypeRepository typeRepository, IDirectionRepository directionRepository, INeedStatusRepository statusRepository, CustomerNeedToCustomerNeedDtoConverter needConverter, CustomerToCustomerDtoConverter customerConverter) {
+    private final ITransactionRepository transactionRepository;
+
+    public CustomerNeedService(ICustomerNeedRepository needRepository, ICustomerRepository customerRepository, IRealEstateTypeRepository typeRepository, IDirectionRepository directionRepository, INeedStatusRepository statusRepository, CustomerNeedToCustomerNeedDtoConverter needConverter, CustomerToCustomerDtoConverter customerConverter, ITransactionRepository transactionRepository) {
         this.needRepository = needRepository;
         this.customerRepository = customerRepository;
         this.typeRepository = typeRepository;
@@ -41,6 +43,7 @@ public class CustomerNeedService implements ICustomerNeedService {
         this.statusRepository = statusRepository;
         this.needConverter = needConverter;
         this.customerConverter = customerConverter;
+        this.transactionRepository = transactionRepository;
     }
 
     @Override
@@ -75,6 +78,7 @@ public class CustomerNeedService implements ICustomerNeedService {
         if (FULFILLED.equals(need.getStatus().getCode())) {
             throw new IllegalArgumentException("Nhu cầu đã được đáp ứng, chỉ được xem, không được sửa!");
         }
+        checkNotTrading(need.getId());
         copyFields(need, dto);
         if (dto.getStatusId() != null) {
             NeedStatus status = statusRepository.findById(dto.getStatusId())
@@ -94,6 +98,7 @@ public class CustomerNeedService implements ICustomerNeedService {
     @Transactional
     public void deleteNeed(Long id) {
         CustomerNeed need = findNeed(id);
+        checkNotTrading(id);
         need.markDeleted();
         needRepository.save(need);
     }
@@ -108,6 +113,12 @@ public class CustomerNeedService implements ICustomerNeedService {
     public List<OptionDto> findStatuses() {
         return statusRepository.findAll().stream().filter(NeedStatus::isActive)
                 .map(s -> new OptionDto(s.getId(), s.getCode(), s.getName())).toList();
+    }
+
+    private void checkNotTrading(Long needId) {
+        if (transactionRepository.existsByNeedIdAndStatusCode(needId, "PROCESSING")) {
+            throw new IllegalArgumentException("Nhu cầu đang có giao dịch xử lý, không thể sửa hoặc xóa!");
+        }
     }
 
     private CustomerNeed findNeed(Long id) {
@@ -138,5 +149,11 @@ public class CustomerNeedService implements ICustomerNeedService {
         need.setMinArea(dto.getMinArea());
         need.setMaxArea(dto.getMaxArea());
         need.setBudget(dto.getBudget());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<CustomerNeedDto> findByCustomer(Long customerId) {
+        return needRepository.findByCustomerIdAndIsDeletedFalseOrderByIdDesc(customerId).stream().map(needConverter::convert).toList();
     }
 }

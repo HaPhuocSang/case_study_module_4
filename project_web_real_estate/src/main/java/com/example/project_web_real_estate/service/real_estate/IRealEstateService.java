@@ -18,4 +18,5 @@ public interface IRealEstateService {
     List<OptionDto> findTypes();
     List<OptionDto> findStatuses();
     List<OptionDto> findDirections();
+    List<RealEstateDto> findBySeller(Long customerId);
 }

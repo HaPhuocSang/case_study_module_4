@@ -1,5 +1,9 @@
 package com.example.project_web_real_estate.service.transaction;
 
+import com.example.project_web_real_estate.entity.CustomerNeed;
+import com.example.project_web_real_estate.repository.ICustomerNeedRepository;
+import com.example.project_web_real_estate.repository.INeedStatusRepository;
+import com.example.project_web_real_estate.service.suggestion.NeedMatcher;
 import com.example.project_web_real_estate.converter.customer.CustomerToCustomerDtoConverter;
 import com.example.project_web_real_estate.converter.real_estate.RealEstateToRealEstateDtoConverter;
 import com.example.project_web_real_estate.converter.transaction.TransactionToTransactionDtoConverter;
@@ -38,6 +42,8 @@ public class TransactionService implements ITransactionService {
     private static final String SUCCESS = "SUCCESS";
     private static final String FAILED = "FAILED";
     private static final String SOLD = "SOLD";
+    private static final String OPEN = "OPEN";
+    private static final String FULFILLED = "FULFILLED";
 
     private final ITransactionRepository transactionRepository;
     private final ICustomerRepository customerRepository;
@@ -47,7 +53,10 @@ public class TransactionService implements ITransactionService {
     private final CustomerToCustomerDtoConverter customerConverter;
     private final IRealEstateStatusRepository realEstateStatusRepository;
 
-    public TransactionService(ITransactionRepository transactionRepository, ICustomerRepository customerRepository, ITransactionStatusRepository statusRepository, TransactionToTransactionDtoConverter transactionConverter, RealEstateToRealEstateDtoConverter realEstateConverter, CustomerToCustomerDtoConverter customerConverter, IRealEstateStatusRepository realEstateStatusRepository) {
+    private final ICustomerNeedRepository needRepository;
+    private final INeedStatusRepository needStatusRepository;
+
+    public TransactionService(ITransactionRepository transactionRepository, ICustomerRepository customerRepository, ITransactionStatusRepository statusRepository, TransactionToTransactionDtoConverter transactionConverter, RealEstateToRealEstateDtoConverter realEstateConverter, CustomerToCustomerDtoConverter customerConverter, IRealEstateStatusRepository realEstateStatusRepository, ICustomerNeedRepository needRepository, INeedStatusRepository needStatusRepository) {
         this.transactionRepository = transactionRepository;
         this.customerRepository = customerRepository;
         this.statusRepository = statusRepository;
@@ -55,6 +64,8 @@ public class TransactionService implements ITransactionService {
         this.realEstateConverter = realEstateConverter;
         this.customerConverter = customerConverter;
         this.realEstateStatusRepository = realEstateStatusRepository;
+        this.needRepository = needRepository;
+        this.needStatusRepository = needStatusRepository;
     }
 
     @Override
@@ -78,6 +89,9 @@ public class TransactionService implements ITransactionService {
         RealEstate realEstate = transactionRepository.lockRealEstate(dto.getRealEstateId())
                 .filter(r -> !Boolean.TRUE.equals(r.getIsDeleted()))
                 .orElseThrow(() -> new IllegalArgumentException("Bất động sản không tồn tại hoặc đã bị xóa!"));
+        // Khóa nhu cầu ngay từ đầu để một nhu cầu không bị tạo hai giao dịch cùng lúc
+        CustomerNeed need = dto.getNeedId() == null ? null : needRepository.lockNeed(dto.getNeedId())
+                .orElseThrow(() -> new IllegalArgumentException("Nhu cầu không tồn tại!"));
         if (!AVAILABLE.equals(realEstate.getStatus().getCode())) {
             throw new IllegalArgumentException("Bất động sản đang ở trạng thái \"" + realEstate.getStatus().getName() + "\", không thể đưa vào giao dịch!");
         }
@@ -89,6 +103,9 @@ public class TransactionService implements ITransactionService {
         checkSeller(seller);
         Customer buyer = findValidBuyer(dto.getBuyerId(), seller);
         checkMoney(dto.getDealValue(), dto.getCommission());
+        if (need != null) {
+            checkNeed(need, buyer, realEstate);
+        }
         Employee employee = transactionRepository.findCurrentEmployee(username)
                 .orElseThrow(() -> new IllegalArgumentException("Tài khoản đăng nhập chưa có hồ sơ nhân viên nên không thể tạo giao dịch!"));
         TransactionStatus processing = findStatus(PROCESSING);
@@ -101,6 +118,7 @@ public class TransactionService implements ITransactionService {
         transaction.setDealValue(dto.getDealValue());
         transaction.setCommission(dto.getCommission());
         transaction.setStatus(processing);
+        transaction.setNeed(need);
         transaction.setNote(blankToNull(dto.getNote()));
         transaction.setCode("TMP-" + UUID.randomUUID().toString().substring(0, 20));
         transaction = transactionRepository.save(transaction);
@@ -114,6 +132,9 @@ public class TransactionService implements ITransactionService {
     public void updateTransaction(TransactionDto dto) {
         Transaction transaction = lockProcessingTransaction(dto.getId());
         Customer buyer = findValidBuyer(dto.getBuyerId(), transaction.getSeller());
+        if (transaction.getNeed() != null && !transaction.getNeed().getCustomer().getId().equals(buyer.getId())) {
+            throw new IllegalArgumentException("Giao dịch tạo từ gợi ý nên không được đổi bên mua!");
+        }
         checkMoney(dto.getDealValue(), dto.getCommission());
 
         transaction.setBuyer(buyer);
@@ -147,6 +168,11 @@ public class TransactionService implements ITransactionService {
                 .filter(status -> SOLD.equals(status.getCode())).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Thiếu danh mục trạng thái bất động sản \"Đã bán\"!"));
         realEstate.setStatus(sold);
+        if (transaction.getNeed() != null) {
+            transaction.getNeed().setStatus(needStatusRepository.findAll().stream()
+                    .filter(status -> FULFILLED.equals(status.getCode())).findFirst()
+                    .orElseThrow(() -> new IllegalArgumentException("Thiếu danh mục trạng thái nhu cầu \"Đã đáp ứng\"!")));
+        }
         close(transaction, SUCCESS);
     }
 
@@ -173,6 +199,18 @@ public class TransactionService implements ITransactionService {
     public List<OptionDto> findStatuses() {
         return statusRepository.findAll().stream().filter(TransactionStatus::isActive)
                 .map(s -> new OptionDto(s.getId(), s.getCode(), s.getName())).toList();
+    }
+
+    private void checkNeed(CustomerNeed need, Customer buyer, RealEstate realEstate) {
+        if (Boolean.TRUE.equals(need.getIsDeleted()) || !OPEN.equals(need.getStatus().getCode())) {
+            throw new IllegalArgumentException("Nhu cầu này đã bị xóa hoặc không còn mở!");
+        }
+        if (transactionRepository.existsByNeedIdAndStatusCode(need.getId(), PROCESSING)) {
+            throw new IllegalArgumentException("Nhu cầu này đã có giao dịch đang xử lý!");
+        }
+        if (!need.getCustomer().getId().equals(buyer.getId()) || !NeedMatcher.matches(need, realEstate)) {
+            throw new IllegalArgumentException("Bên mua hoặc bất động sản không khớp với nhu cầu được gợi ý!");
+        }
     }
 
     private Transaction lockProcessingTransaction(Long id) {
