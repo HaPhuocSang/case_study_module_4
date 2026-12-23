@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chi tiết nhu cầu | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='customerNeed', pageTitle='Chi tiết nhu cầu'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">CUSTOMER NEED PROFILE</div>
+                    <h1>Chi tiết nhu cầu khách hàng</h1>
+                </div>
+                <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customerNeeds}">← Danh sách</a>
+            </div>
+            <section class="management-card">
+                <div class="management-details">
+                    <div><small>Khách hàng</small><strong th:text="${needDto.customerName}"></strong></div>
+                    <div><small>Số điện thoại</small><strong th:text="${needDto.customerPhone}"></strong></div>
+                    <div><small>Loại bất động sản</small><strong th:text="${needDto.typeName}"></strong></div>
+                    <div><small>Tỉnh/thành phố</small><strong th:text="${needDto.city}"></strong></div>
+                    <div><small>Quận/huyện</small><strong th:text="${needDto.district ?: '—'}"></strong></div>
+                    <div><small>Hướng</small><strong th:text="${needDto.directionName ?: 'Không yêu cầu'}"></strong></div>
+                    <div><small>Diện tích tối thiểu</small><strong th:text="${needDto.minArea + ' m²'}"></strong></div>
+                    <div><small>Diện tích tối đa</small><strong th:text="${needDto.maxArea + ' m²'}"></strong></div>
+                    <div><small>Ngân sách</small>
+                        <strong th:text="${#numbers.formatDecimal(needDto.budget,1,'POINT',0,'COMMA') + ' ₫'}"></strong>
+                    </div>
+                    <div><small>Trạng thái</small><strong th:text="${needDto.statusName}"></strong></div>
+                </div>
+                <div class="management-footer">
+                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customerNeeds}">Quay lại</a>
+                    <a class="admin-btn" th:if="${needDto.statusCode != 'FULFILLED'}" th:href="@{/administrator/customerNeeds/{id}/update(id=${needDto.id})}">Chỉnh sửa</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

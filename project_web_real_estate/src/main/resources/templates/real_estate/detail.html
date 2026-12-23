@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chi tiết bất động sản | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='realEstate',pageTitle='Chi tiết bất động sản'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div class="admin-notice success" th:if="${message}" th:text="${message}"></div>
+                <div class="admin-notice error" th:if="${error}" th:text="${error}"></div>
+                <div>
+                    <div class="eyebrow">PROPERTY DETAIL</div>
+                    <h1>Chi tiết bất động sản</h1>
+                    <p>Thông tin đầy đủ về bất động sản.</p>
+                </div>
+                <div class="management-actions">
+                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/realEstates}">← Danh sách</a>
+                    <a class="admin-btn" th:if="${realEstateDto.statusCode != 'SOLD'}" th:href="@{/administrator/realEstates/{id}/update(id=${realEstateDto.id})}">Chỉnh sửa</a>
+                </div>
+            </div>
+            <section class="management-card">
+                <span class="admin-badge" th:text="${realEstateDto.statusName}"></span>
+                <h2 th:text="${realEstateDto.title}"></h2>
+                <div class="management-details">
+                    <div><small>Loại bất động sản</small><strong th:text="${realEstateDto.typeName}"></strong></div>
+                    <div><small>Chủ sở hữu</small><strong th:text="${realEstateDto.sellerName}"></strong></div>
+                    <div><small>Tỉnh/thành phố</small><strong th:text="${realEstateDto.city}"></strong></div>
+                    <div><small>Quận/huyện</small><strong th:text="${realEstateDto.district}"></strong></div>
+                    <div><small>Phường/xã</small><strong th:text="${realEstateDto.ward}"></strong></div>
+                    <div><small>Địa chỉ chi tiết</small><strong th:text="${realEstateDto.addressDetail}"></strong></div>
+                    <div><small>Hướng</small><strong th:text="${realEstateDto.directionName}"></strong></div>
+                    <div><small>Diện tích</small><strong th:text="${realEstateDto.area + ' m²'}"></strong></div>
+                    <div><small>Giá mỗi m²</small><strong th:text="${#numbers.formatDecimal(realEstateDto.unitPrice,1,'POINT',0,'COMMA') + ' ₫'}"></strong></div>
+                    <div><small>Tổng giá trị</small><strong th:text="${#numbers.formatDecimal(realEstateDto.area * realEstateDto.unitPrice,1,'POINT',0,'COMMA') + ' ₫'}"></strong></div>
+                </div>
+                <hr>
+                <h3>Ghi chú</h3>
+                <p style="white-space:pre-line;line-height:1.8" th:text="${realEstateDto.note ?: 'Không có ghi chú'}"></p>
+            </section>
+            <section class="management-card">
+                <h3>Hình ảnh</h3>
+                <p th:text="'Tối đa 10 ảnh, mỗi ảnh tối đa 5 MB (JPG, PNG, WEBP). Hiện có ' + ${#lists.size(images)} + ' ảnh.'"></p>
+                <form th:if="${realEstateDto.statusCode != 'SOLD'}"
+                      th:action="@{/administrator/realEstates/{id}/images(id=${realEstateDto.id})}"
+                      method="post" enctype="multipart/form-data">
+                    <input type="file" name="files" accept=".jpg,.jpeg,.png,.webp" multiple required>
+                    <button class="admin-btn" type="submit">Tải ảnh lên</button>
+                </form>
+                <div class="image-grid" th:if="${!#lists.isEmpty(images)}">
+                    <figure th:each="image : ${images}">
+                        <img th:src="${image.url}" alt="Hình ảnh bất động sản">
+                        <figcaption>
+                            <span class="admin-badge" th:if="${image.primary}">Ảnh đại diện</span>
+                            <th:block th:if="${realEstateDto.statusCode != 'SOLD'}">
+                                <form th:unless="${image.primary}" method="post" th:action="@{/administrator/realEstates/{id}/images/{imageId}/primary(id=${realEstateDto.id}, imageId=${image.id})}">
+                                    <button class="admin-btn admin-btn-outline" type="submit">Đặt làm đại diện</button>
+                                </form>
+                                <form method="post" data-confirm="Bạn có chắc chắn muốn xóa ảnh này?" th:action="@{/administrator/realEstates/{id}/images/{imageId}/delete(id=${realEstateDto.id}, imageId=${image.id})}">
+                                    <button class="admin-btn admin-btn-outline" type="submit">Xóa</button>
+                                </form>
+                            </th:block>
+                        </figcaption>
+                    </figure>
+                </div>
+                <p th:if="${#lists.isEmpty(images)}">Chưa có hình ảnh.</p>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

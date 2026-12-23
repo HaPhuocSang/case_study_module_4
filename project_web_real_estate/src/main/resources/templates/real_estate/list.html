@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý bất động sản | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+    <link rel="stylesheet" th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='realEstate',pageTitle='Quản lý bất động sản'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">PROPERTY MANAGEMENT</div>
+                    <h1>Quản lý bất động sản</h1>
+                    <p>Quản lý danh sách và thông tin bất động sản.</p>
+                </div>
+                <a class="admin-btn" th:href="@{/administrator/realEstates/create}">+ Thêm bất động sản</a>
+            </div>
+            <div class="admin-notice success" th:if="${message}" th:text="${message}"></div>
+            <div class="admin-notice error" th:if="${error}" th:text="${error}"></div>
+            <section class="management-card">
+                <form class="management-filters" method="get" th:action="@{/administrator/realEstates}">
+                    <div>
+                        <label for="keyword">Từ khóa</label>
+                        <input id="keyword" name="keyword" th:value="${keyword}" placeholder="Tên bất động sản...">
+                    </div>
+                    <div>
+                        <label for="typeId">Loại bất động sản</label>
+                        <select id="typeId" name="typeId">
+                            <option value="">Tất cả</option>
+                            <option th:each="t : ${types}" th:value="${t.id}" th:text="${t.name}" th:selected="${t.id == typeId}">
+                            </option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="statusId">Trạng thái</label>
+                        <select id="statusId" name="statusId">
+                            <option value="">Tất cả</option>
+                            <option th:each="s : ${statuses}" th:value="${s.id}" th:text="${s.name}" th:selected="${s.id == statusId}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="city">Tỉnh/thành phố</label>
+                        <input id="city" name="city" th:value="${city}">
+                    </div>
+                    <div class="management-actions">
+                        <button type="submit" class="admin-btn">Tìm kiếm</button>
+                        <a class="admin-btn admin-btn-outline" th:href="@{/administrator/realEstates}">Đặt lại</a>
+                    </div>
+                </form>
+            </section>
+            <section class="management-card">
+                <div class="management-table-wrap">
+                    <table class="management-table">
+                        <thead>
+                        <tr>
+                            <th>Ảnh</th>
+                            <th>Thông tin bất động sản</th>
+                            <th>Loại</th>
+                            <th>Khu vực</th>
+                            <th>Diện tích</th>
+                            <th>Giá/m²</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="r : ${realEstateDtoPage.content}">
+                            <td>
+                                <img class="thumb" th:if="${primaryImages[r.id] != null}" th:src="${primaryImages[r.id]}" alt="Ảnh đại diện">
+                                <span th:if="${primaryImages[r.id] == null}">Chưa có ảnh</span>
+                            </td>
+                            <td>
+                                <strong th:text="${r.title}"></strong>
+                                <small th:text="${r.addressDetail}"></small>
+                            </td>
+                            <td th:text="${r.typeName}"></td>
+                            <td th:text="${r.district + ', ' + r.city}"></td>
+                            <td th:text="${r.area + ' m²'}"></td>
+                            <td th:text="${#numbers.formatDecimal(r.unitPrice,1,'POINT',0,'COMMA') + ' ₫'}"></td>
+                            <td>
+                                <span class="admin-badge" th:text="${r.statusName}"></span>
+                            </td>
+                            <td>
+                                <div class="management-actions">
+                                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/realEstates/{id}/detail(id=${r.id})}">Chi tiết</a>
+                                    <a class="admin-btn admin-btn-outline" th:if="${r.statusCode != 'SOLD'}" th:href="@{/administrator/realEstates/{id}/update(id=${r.id})}">Sửa</a>
+                                    <form th:action="@{/administrator/realEstates/delete}" method="post">
+                                        <button type="button" class="admin-btn admin-btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" th:attr="data-id=${r.id}, data-name=${r.title}, data-url=@{/administrator/realEstates/delete}">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${realEstateDtoPage.isEmpty()}">
+                            <td colspan="7" style="text-align:center;padding:30px">Không tìm thấy bất động sản.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="management-footer" th:if="${realEstateDtoPage.totalPages > 1}" th:with="previousPage=${realEstateDtoPage.number - 1}, nextPage=${realEstateDtoPage.number + 1}, currentPage=${realEstateDtoPage.number + 1}">
+                    <a class="admin-btn admin-btn-outline"
+                       th:if="${realEstateDtoPage.hasPrevious()}"
+                       th:href="@{/administrator/realEstates(page=${previousPage}, keyword=${keyword},  typeId=${typeId}, statusId=${statusId}, city=${city})}">← Trước</a>
+                    <span th:text="${'Trang ' + currentPage + ' / ' + realEstateDtoPage.totalPages}"></span>
+                    <a class="admin-btn admin-btn-outline" th:if="${realEstateDtoPage.hasNext()}" th:href="@{/administrator/realEstates(page=${nextPage}, keyword=${keyword}, typeId=${typeId}, statusId=${statusId}, city=${city})}">Sau →</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/admin-layout :: deleteModal}"></div>
+<script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.js}"></script>
+<script th:src="@{/js/delete-modal.js}"></script>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

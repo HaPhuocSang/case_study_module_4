@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý khách hàng | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+    <link rel="stylesheet" th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='customer', pageTitle='Khách hàng'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">CUSTOMER MANAGEMENT</div>
+                    <h1>Quản lý khách hàng</h1>
+                    <p>Theo dõi thông tin và phân loại khách hàng.</p>
+                </div>
+                <a class="admin-btn" th:href="@{/administrator/customers/create}">+ Thêm khách hàng</a>
+            </div>
+            <div class="admin-notice success" th:if="${message}" th:text="${message}"></div>
+            <div class="admin-notice error" th:if="${error}" th:text="${error}"></div>
+            <section class="management-card">
+                <form class="management-filters" th:action="@{/administrator/customers}" method="get">
+                    <div>
+                        <label for="fullName">Họ tên khách hàng</label>
+                        <input id="fullName" name="fullName" th:value="${fullName}" placeholder="Nhập họ tên">
+                    </div>
+                    <div>
+                        <label for="phone">Số điện thoại</label>
+                        <input id="phone" name="phone" th:value="${phone}" placeholder="Nhập số điện thoại">
+                    </div>
+                    <div>
+                        <label for="typeId">Nhóm khách hàng</label>
+                        <select id="typeId" name="typeId">
+                            <option value="">Tất cả</option>
+                            <option th:each="t : ${customerTypes}" th:value="${t.id}" th:text="${t.name}" th:selected="${t.id == typeId}"></option>
+                        </select>
+                    </div>
+                    <div class="management-actions">
+                        <button class="admin-btn" type="submit">Tìm kiếm</button>
+                        <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customers}">Đặt lại</a>
+                    </div>
+                </form>
+            </section>
+            <section class="management-card">
+                <div class="management-table-wrap">
+                    <table class="management-table">
+                        <thead>
+                        <tr>
+                            <th>Khách hàng</th>
+                            <th>Điện thoại</th>
+                            <th>Email</th>
+                            <th>Nhóm khách hàng</th>
+                            <th>Ngày tạo</th>
+                            <th>Thao tác</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="c : ${customerDtoPage.content}">
+                            <td>
+                                <strong th:text="${c.fullName}"></strong>
+                                <br>
+                                <small th:text="${c.idNumber}"></small>
+                            </td>
+                            <td th:text="${c.phone}"></td>
+                            <td th:text="${c.email ?: '—'}"></td>
+                            <td>
+                                <span class="admin-badge" th:each="type : ${c.customerTypeNames}" th:text="${type}"></span>
+                            </td>
+                            <td th:text="${c.createdAt != null ?  #temporals.format(c.createdAt,'dd/MM/yyyy') : '—'}"></td>
+                            <td>
+                                <div class="management-actions">
+                                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customers/{id}/detail(id=${c.id})}">Chi tiết</a>
+                                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customers/{id}/update(id=${c.id})}">Sửa</a>
+                                    <form th:action="@{/administrator/customers/delete}" method="post">
+                                        <button type="button" class="admin-btn admin-btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" th:attr="data-id=${c.id}, data-name=${c.fullName}, data-url=@{/administrator/customers/delete}">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${customerDtoPage.isEmpty()}">
+                            <td colspan="6" style="text-align:center;padding:30px">
+                                Không tìm thấy khách hàng.
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="management-footer" th:if="${customerDtoPage.totalPages > 1}">
+                    <a class="admin-btn admin-btn-outline" th:if="${customerDtoPage.hasPrevious()}" th:href="@{/administrator/customers(page=${page - 1}, fullName=${fullName},phone=${phone},typeId=${typeId})}">← Trước</a>
+                    <span th:text="${'Trang ' + (page + 1) + ' / ' + customerDtoPage.totalPages}"></span>
+                    <a class="admin-btn admin-btn-outline" th:if="${customerDtoPage.hasNext()}" th:href="@{/administrator/customers(page=${page + 1},  fullName=${fullName},phone=${phone},typeId=${typeId})}">Sau →</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/admin-layout :: deleteModal}"></div>
+<script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.js}"></script>
+<script th:src="@{/js/delete-modal.js}"></script>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

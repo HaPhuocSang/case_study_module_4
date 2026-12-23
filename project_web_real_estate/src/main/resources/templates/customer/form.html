@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thông tin khách hàng | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='customer', pageTitle='Thông tin khách hàng'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">CUSTOMER MANAGEMENT</div>
+                    <h1 th:text="${customerDto.id == null ?  'Thêm khách hàng' : 'Cập nhật khách hàng'}"></h1>
+                </div>
+                <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customers}">← Danh sách</a>
+            </div>
+            <form class="management-card" th:object="${customerDto}" th:action="${customerDto.id == null ? '/administrator/customers/create' :   '/administrator/customers/update'}" method="post">
+                <div class="admin-notice error" th:if="${#fields.hasGlobalErrors()}" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+                <input type="hidden" th:field="*{id}">
+                <div class="management-form">
+                    <div>
+                        <label for="fullName">Họ và tên</label>
+                        <input id="fullName" th:field="*{fullName}">
+                        <small class="error" th:errors="*{fullName}"></small>
+                    </div>
+                    <div>
+                        <label for="phone">Số điện thoại</label>
+                        <input id="phone" th:field="*{phone}">
+                        <small class="error" th:errors="*{phone}"></small>
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input id="email" type="email" th:field="*{email}">
+                        <small class="error" th:errors="*{email}"></small>
+                    </div>
+                    <div>
+                        <label for="idNumber">CMND/CCCD</label>
+                        <input id="idNumber" th:field="*{idNumber}">
+                        <small class="error" th:errors="*{idNumber}"></small>
+                    </div>
+                    <div>
+                        <label for="dateOfBirth">Ngày sinh</label>
+                        <input id="dateOfBirth" type="date" th:field="*{dateOfBirth}">
+                        <small class="error" th:errors="*{dateOfBirth}"></small>
+                    </div>
+                    <div>
+                        <label for="genderId">Giới tính</label>
+                        <select id="genderId" th:field="*{genderId}">
+                            <option value="">Chọn giới tính</option>
+                            <option th:each="g : ${genders}" th:value="${g.id}" th:text="${g.genderName}"></option>
+                        </select>
+                    </div>
+                    <div class="full">
+                        <label for="address">Địa chỉ</label>
+                        <input id="address" th:field="*{address}">
+                        <small class="error" th:errors="*{address}"></small>
+                    </div>
+                    <div class="full">
+                        <label>Nhóm khách hàng</label>
+                        <div style="display:flex;gap:20px;flex-wrap:wrap">
+                            <label th:each="t : ${customerTypes}" style="display:flex;align-items:center;gap:7px">
+                                <input type="checkbox" th:field="*{customerTypeIds}" th:value="${t.id}">
+                                <span th:text="${t.name}"></span>
+                            </label>
+                        </div>
+                        <small class="error" th:errors="*{customerTypeIds}"></small>
+                    </div>
+                </div>
+                <div class="management-footer">
+                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customers}">Hủy</a>
+                    <button class="admin-btn" type="submit">Lưu thông tin</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

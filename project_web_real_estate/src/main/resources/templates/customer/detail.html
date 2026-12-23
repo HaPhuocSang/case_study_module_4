@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chi tiết khách hàng | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='customer', pageTitle='Chi tiết khách hàng'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">CUSTOMER PROFILE</div>
+                    <h1 th:text="${customerDto.fullName}">Khách hàng</h1>
+                    <p>Thông tin chi tiết khách hàng.</p>
+                </div>
+                <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customers}">← Danh sách</a>
+            </div>
+            <section class="management-card">
+                <div class="management-details">
+                    <div><small>Họ và tên</small><strong th:text="${customerDto.fullName}"></strong></div>
+                    <div><small>Số điện thoại</small><strong th:text="${customerDto.phone}"></strong></div>
+                    <div><small>Email</small><strong th:text="${customerDto.email ?: '—'}"></strong></div>
+                    <div><small>CMND/CCCD</small><strong th:text="${customerDto.idNumber ?: '—'}"></strong></div>
+                    <div><small>Ngày sinh</small><strong th:text="${customerDto.dateOfBirth ?: '—'}"></strong></div>
+                    <div><small>Giới tính</small><strong th:text="${customerDto.genderName ?: '—'}"></strong></div>
+                    <div><small>Nhóm khách hàng</small>
+                        <strong th:text="${#strings.listJoin(customerDto.customerTypeNames, ', ')}"></strong>
+                    </div>
+                    <div><small>Địa chỉ</small><strong th:text="${customerDto.address ?: '—'}"></strong></div>
+                </div>
+                <div class="management-footer">
+                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customers}">Quay lại</a>
+                    <a class="admin-btn" th:href="@{/administrator/customers/{id}/update(id=${customerDto.id})}">Chỉnh sửa hồ sơ</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

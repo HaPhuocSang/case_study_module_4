@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thông tin nhân viên | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='employee', pageTitle='Thông tin nhân viên'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">EMPLOYEE MANAGEMENT</div>
+                    <h1 th:text="${!isEdit ?  'Thêm nhân viên' : 'Cập nhật nhân viên'}"></h1>
+                </div>
+                <a class="admin-btn admin-btn-outline" th:href="@{/administrator/employees}">← Danh sách</a>
+            </div>
+            <form class="management-card" th:object="${employeeDto}" th:action="${!isEdit ? '/administrator/employees/create' : '/administrator/employees/update'}" method="post">
+                <input type="hidden" th:field="*{employeeCode}">
+                <div class="management-form">
+                    <div>
+                        <label for="fullName">Họ và tên</label>
+                        <input id="fullName" th:field="*{fullName}">
+                        <small class="error" th:errors="*{fullName}"></small>
+                    </div>
+                    <div>
+                        <label for="username">Tên tài khoản</label>
+                        <input id="username" th:field="*{username}">
+                        <small class="error" th:errors="*{username}"></small>
+                    </div>
+                    <div>
+                        <label for="birthday">Ngày sinh</label>
+                        <input id="birthday" type="date" th:field="*{birthday}">
+                        <small class="error" th:errors="*{birthday}"></small>
+                    </div>
+                    <div>
+                        <label for="genderId">Giới tính</label>
+                        <select id="genderId" th:field="*{genderId}">
+                            <option value="">Chọn giới tính</option>
+                            <option th:each="g : ${genders}" th:value="${g.id}" th:text="${g.genderName}"></option>
+                        </select>
+                        <small class="error" th:errors="*{genderId}"></small>
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input id="email" type="email" th:field="*{email}">
+                        <small class="error" th:errors="*{email}"></small>
+                    </div>
+                    <div>
+                        <label for="phone">Số điện thoại</label>
+                        <input id="phone" th:field="*{phone}">
+                        <small class="error" th:errors="*{phone}"></small>
+                    </div>
+                    <div>
+                        <label for="positionId">Vị trí</label>
+                        <select id="positionId" th:field="*{positionId}">
+                            <option value="">Chọn vị trí</option>
+                            <option th:each="p : ${positions}" th:value="${p.id}" th:text="${p.positionName}"></option>
+                        </select>
+                        <small class="error" th:errors="*{positionId}"></small>
+                    </div>
+                    <div>
+                        <label for="employeeStatusId">Trạng thái</label>
+                        <select id="employeeStatusId" th:field="*{employeeStatusId}">
+                            <option value="">Chọn trạng thái</option>
+                            <option th:each="s : ${employeeStatuses}" th:value="${s.id}" th:text="${s.employeeStatusName}"></option>
+                        </select>
+                        <small class="error" th:errors="*{employeeStatusId}"></small>
+                    </div>
+                    <div class="full">
+                        <label for="address">Địa chỉ</label>
+                        <input id="address" th:field="*{address}">
+                        <small class="error" th:errors="*{address}"></small>
+                    </div>
+                </div>
+                <div class="management-footer">
+                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/employees}">Hủy</a>
+                    <button class="admin-btn" type="submit">Lưu nhân viên</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>

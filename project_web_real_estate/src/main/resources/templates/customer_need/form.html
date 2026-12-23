@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thông tin nhu cầu | AURELIA</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-management.css}">
+</head>
+<body class="admin-body">
+<div class="admin-shell" th:with="activeMenu='customerNeed', pageTitle='Thông tin nhu cầu'">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div class="admin-main">
+        <div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+        <main class="admin-content">
+            <div class="management-heading">
+                <div>
+                    <div class="eyebrow">CUSTOMER NEED MANAGEMENT</div>
+                    <h1 th:text="${needDto.id == null ? 'Thêm nhu cầu' : 'Cập nhật nhu cầu'}"></h1>
+                </div>
+                <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customerNeeds}">← Danh sách</a>
+            </div>
+            <form class="management-card" th:object="${needDto}" th:action="${needDto.id == null ? '/administrator/customerNeeds/create' :  '/administrator/customerNeeds/update'}" method="post">
+                <input type="hidden" th:field="*{id}">
+                <div class="admin-notice error" th:if="${#fields.hasGlobalErrors()}" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+                <div class="management-form">
+                    <div>
+                        <label for="customerId">Khách hàng</label>
+                        <select id="customerId" th:field="*{customerId}">
+                            <option value="">Chọn khách hàng</option>
+                            <option th:each="b : ${buyers}" th:value="${b.id}" th:text="${b.fullName + ' - ' + b.phone}"></option>
+                        </select>
+                        <small class="error" th:errors="*{customerId}"></small>
+                    </div>
+
+                    <div>
+                        <label for="typeId">Loại bất động sản</label>
+                        <select id="typeId" th:field="*{typeId}">
+                            <option value="">Chọn loại</option>
+                            <option th:each="t : ${types}" th:value="${t.id}" th:text="${t.name}"></option>
+                        </select>
+                        <small class="error" th:errors="*{typeId}"></small>
+                    </div>
+
+                    <div>
+                        <label for="city">Tỉnh/thành phố</label>
+                        <input id="city" th:field="*{city}">
+                        <small class="error" th:errors="*{city}"></small>
+                    </div>
+
+                    <div>
+                        <label for="district">Quận/huyện</label>
+                        <input id="district" th:field="*{district}">
+                        <small class="error" th:errors="*{district}"></small>
+                    </div>
+
+                    <div>
+                        <label for="directionId">Hướng bất động sản</label>
+                        <select id="directionId" th:field="*{directionId}">
+                            <option value="">Không yêu cầu</option>
+                            <option th:each="d : ${directions}" th:value="${d.id}" th:text="${d.name}"></option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="statusesId">Trạng thái</label>
+                        <select id="statusesId" th:field="*{statusId}">
+                            <option value="">Chọn trạng thái</option>
+                            <option th:each="s : ${statuses}" th:value="${s.id}" th:text="${s.name}"></option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="minArea">Diện tích tối thiểu (m²)</label>
+                        <input id="minArea" type="number" step="0.01" th:field="*{minArea}">
+                        <small class="error" th:errors="*{minArea}"></small>
+                    </div>
+
+                    <div>
+                        <label for="maxArea">Diện tích tối đa (m²)</label>
+                        <input id="maxArea" type="number" step="0.01" th:field="*{maxArea}">
+                        <small class="error" th:errors="*{maxArea}"></small>
+                    </div>
+
+                    <div class="full">
+                        <label for="budget">Ngân sách tối đa (VNĐ)</label>
+                        <input id="budget" type="number" step="1" th:field="*{budget}">
+                        <small class="error" th:errors="*{budget}"></small>
+                    </div>
+                </div>
+                <div class="management-footer">
+                    <a class="admin-btn admin-btn-outline" th:href="@{/administrator/customerNeeds}">Hủy</a>
+                    <button class="admin-btn" type="submit">Lưu nhu cầu</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/admin-dashboard.js}"></script>
+</body>
+</html>
